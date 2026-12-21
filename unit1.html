@@ -94,7 +94,7 @@ footer{text-align:center;padding:20px}footer a{color:var(--dark);font-weight:800
 <button onclick="resetScript()">還原預設劇本</button>
 <button id="editBtn" onclick="toggleEdit()">編輯劇本</button>
 <span class="small" id="saveMsg"></span></div></div>
-<p class="small">選每一類的選項，對話劇本會即時跟著換；劇本可手動修改，保存在這台裝置的瀏覽器（localStorage）。</p>
+<p class="small">選每一類的選項，對話劇本會即時跟著換；不合邏輯的組合會自動調整（例如下雨就不會游泳、在動物園不會游泳）。劇本可手動修改，保存在這台裝置的瀏覽器（localStorage）。</p>
 <div id="cats"></div>
 <h3>對話劇本（<span id="lineCount"></span> 句）</h3><div class="rolelegend" id="roleLegend"></div><div id="scriptBox"></div></section>
 </main>
@@ -107,7 +107,7 @@ footer{text-align:center;padding:20px}footer a{color:var(--dark);font-weight:800
 <div class="ex"><div class="lab">例句</div><div class="g" id="popExG"></div><div class="z" id="popExZ"></div></div>
 </div></div>
 <script>
-const U={"n": 1, "title": "邀請朋友", "video": "1_yQ8aqvlKkseanXc2VXEMiD_GcZOm4mA", "start": 223, "times": [232.8, 238.6, 243.5, 248.5, 254.8, 257.8, 263.3, 269.2, 271.6, 276.8, 281.0, 284.7, 288.4, 291.4], "lesson": [["現在 星期天 妹妹 生日。", "這個星期天是妹妹的生日。"], ["妹妹 早上 開始 傳簡訊：", "她從早上就開始發簡訊："], ["「現在 星期天 我 生日，", "「這個星期天是我的生日，"], ["想 邀請(你) 家 來 生日 慶祝。」", "想邀請你來我家慶生。」"], ["下午 朋友 傳簡訊(妹妹)：", "下午收到了幾位朋友的回信："], ["「邀請(我) 謝謝，我 去 可以。」", "「謝謝邀請我，我可以去。」"], ["「對不起，星期天 我 鋼琴 學 要，", "「對不起，星期天我要學鋼琴，"], ["去 沒有辦法。」", "我沒辦法去。」"], ["「對不起，星期天 空 有沒有 不確定。", "「抱歉，還不確定星期天是不是有空。"], ["如果 確定，再 告訴(你)。」", "如果確定，再告訴你。」"], ["朋友 七 妹妹 (妹妹)邀請(朋友)，", "妹妹邀請了七個朋友，"], ["來 可以 四，", "四個可以來，"], ["來 沒有辦法 二，", "兩個沒有辦法來，"], ["來 不確定 一。", "一個不確定。"]], "vocab": ["生日", "慶祝", "邀請(你)", "邀請(我)", "傳簡訊", "鋼琴", "彈鋼琴", "對不起", "確定", "演講", "電影", "不確定", "姑姑(爸爸的姊姊)", "姑姑(爸爸的妹妹)", "叔叔"], "patterns": [["邀請者＋被邀請者＋(邀請者)邀請(被邀請者)＋做某事", [["老師 朋友 (老師)邀請(朋友) 演講。", "老師邀請朋友來演講。"], ["我們 老師 (我們)邀請(老師) 拍照 一起。", "我們邀請老師一起拍照。"]]], ["某人＋去＋做某事＋肯定程度", [["妹妹 去 騎腳踏車 確定。", "妹妹確定會去騎腳踏車。"], ["哥哥 去 打棒球 不確定。", "哥哥不確定是否去打棒球。"]]]], "slots": [["對話練習一", "哥哥昨天去歌唱比賽，他邀請朋友一起合唱，邀請妹妹彈鋼琴，邀請爸爸媽媽去看比賽。", [["問：哥哥 朋友 (哥哥)邀請(朋友) 做 什麼？／哥哥邀請朋友做什麼？", "答：他 朋友 (他)邀請(朋友) 唱歌 一起。／他邀請朋友一起唱歌。"], ["哥哥 妹妹 (哥哥)邀請(妹妹) 做 什麼？／哥哥邀請妹妹做什麼？", "他 妹妹 (他)邀請(妹妹) 彈鋼琴。／他邀請妹妹彈鋼琴。"], ["哥哥 爸爸 媽媽 (哥哥)邀請(爸爸媽媽) 做 什麼？／哥哥邀請爸爸媽媽做什麼？", "他 爸爸 媽媽 (他)邀請(爸爸媽媽) 比賽 看。／他邀請爸爸媽媽去看比賽。"]]], ["對話練習二", "妹妹最近不喜歡出門。爸爸約她去餐廳吃飯，她說不確定；哥哥約她去圖書館讀書，她說沒辦法去；弟弟約她去看電影，她馬上答應。", [["問：妹妹 去 外面 吃飯 會？／妹妹會去餐廳吃飯嗎？", "答：她 去 外面 吃飯 不確定。／她不確定要不要去餐廳吃飯。"], ["妹妹 去 圖書館 讀書 會？／妹妹會去圖書館讀書嗎？", "她 去 圖書館 讀書 沒有辦法。／她沒辦法去圖書館讀書。"], ["妹妹 去 電影 欣賞 會？／妹妹會去看電影嗎？", "她 去 電影 欣賞 確定。／她確定會去看電影。"]]], ["看圖說故事", "下週日是奶奶七十歲生日，爺爺邀請家人和朋友到家裡慶生。爸爸、媽媽、哥哥、姊姊和我可以去，叔叔和姑姑不確定，奶奶的朋友沒有辦法去。", [["誰 來 可以？", "爸爸、媽媽、哥哥、姊姊、我 來 可以。"], ["誰 來 不確定？誰 來 沒有辦法？", "叔叔 姑姑 不確定，奶奶 朋友 來 沒有辦法。"]]]], "task_title": "邀請與回應", "cats": [["誰生日", ["妹妹", "哥哥", "姊姊", "奶奶", "朋友"]], ["也邀請誰", ["朋友", "老師", "叔叔", "姑姑", "同學"]], ["活動", ["生日慶祝", "演講", "拍照", "看電影", "唱歌"]], ["時間", ["星期天", "星期六", "明天", "下星期日"]], ["地點", ["家", "學校", "餐廳", "公園"]], ["回應", ["去 可以", "去 不確定", "去 沒有辦法"]], ["原因", ["要學鋼琴", "要讀書", "有事", "身體不舒服"]], ["聯絡方式", ["傳簡訊", "Line", "視訊", "打電話"]], ["結尾", ["謝謝邀請我", "再告訴你", "明天見", "生日快樂"]]], "script": [["邀請者", "{3} {0} 生日，想 邀請(你) {4} 來 {2}。", "{3}是{0}的生日，想邀請你來{4}{2}。"], ["朋友", "邀請(我) 謝謝！", "謝謝邀請我！"], ["邀請者", "{1} 我 邀請(他們) 也。", "我也邀請了{1}。"], ["朋友", "我 {6}，所以 {5}。", "我{6}，所以{5}。"], ["邀請者", "沒關係，{7} 告訴(我) 再。", "沒關係，再用{7}告訴我。"], ["朋友", "好，我 確定 再 告訴(你)。", "好，我確定了再告訴你。"], ["邀請者", "希望 你 來 可以。", "希望你可以來。"], ["朋友", "{8}！", "{8}！"], ["邀請者", "慶生會 見！", "慶生會見！"], ["朋友", "我 禮物 準備 會。", "我會準備禮物。"], ["邀請者", "謝謝，{3} 見。", "謝謝，{3}見。"]], "extra": [["老師 朋友 邀請(朋友) 演講", "老師邀請朋友演講"], ["我們 老師 邀請(老師) 拍照 一起", "我們邀請老師一起拍照"], ["妹妹 去 騎腳踏車 確定", "妹妹確定去騎腳踏車"], ["哥哥 去 打棒球 不確定", "哥哥不確定去打棒球"], ["妹妹 早上 傳簡訊 開始", "妹妹早上開始傳簡訊"], ["邀請(我) 謝謝 去 可以", "謝謝邀請我可以去"], ["星期天 我 鋼琴 學 要", "星期天我要學鋼琴"], ["朋友 七 妹妹 邀請(朋友)", "妹妹邀請七個朋友"], ["來 可以 四", "四個可以來"], ["如果 確定 再 告訴(你)", "如果確定再告訴你"]], "examples": {"生日": ["現在 星期天 妹妹 生日。", "這個星期天是妹妹的生日。"], "慶祝": ["想 邀請(你) 家 來 生日 慶祝。」", "想邀請你來我家慶生。」"], "邀請(你)": ["想 邀請(你) 家 來 生日 慶祝。」", "想邀請你來我家慶生。」"], "邀請(我)": ["「邀請(我) 謝謝，我 去 可以。」", "「謝謝邀請我，我可以去。」"], "傳簡訊": ["妹妹 早上 開始 傳簡訊：", "她從早上就開始發簡訊："], "鋼琴": ["「對不起，星期天 我 鋼琴 學 要，", "「對不起，星期天我要學鋼琴，"], "彈鋼琴": ["他 妹妹 (他)邀請(妹妹) 彈鋼琴。", "他邀請妹妹彈鋼琴。"], "對不起": ["「對不起，星期天 我 鋼琴 學 要，", "「對不起，星期天我要學鋼琴，"], "確定": ["妹妹 去 騎腳踏車 確定。", "妹妹確定會去騎腳踏車。"], "演講": ["老師 朋友 (老師)邀請(朋友) 演講。", "老師邀請朋友來演講。"], "電影": ["妹妹 去 電影 欣賞 會？", "妹妹會去看電影嗎？"], "不確定": ["「對不起，星期天 空 有沒有 不確定。", "「抱歉，還不確定星期天是不是有空。"], "姑姑(爸爸的姊姊)": ["這 姑姑(爸爸的姊姊)。", "這是姑姑(爸爸的姊姊)。"], "姑姑(爸爸的妹妹)": ["這 姑姑(爸爸的妹妹)。", "這是姑姑(爸爸的妹妹)。"], "叔叔": ["這 叔叔。", "這是叔叔。"]}};
+const U={"n": 1, "title": "邀請朋友", "video": "1_yQ8aqvlKkseanXc2VXEMiD_GcZOm4mA", "start": 223, "times": [232.8, 238.6, 243.5, 248.5, 254.8, 257.8, 263.3, 269.2, 271.6, 276.8, 281.0, 284.7, 288.4, 291.4], "lesson": [["現在 星期天 妹妹 生日。", "這個星期天是妹妹的生日。"], ["妹妹 早上 開始 傳簡訊：", "她從早上就開始發簡訊："], ["「現在 星期天 我 生日，", "「這個星期天是我的生日，"], ["想 邀請(你) 家 來 生日 慶祝。」", "想邀請你來我家慶生。」"], ["下午 朋友 傳簡訊(妹妹)：", "下午收到了幾位朋友的回信："], ["「邀請(我) 謝謝，我 去 可以。」", "「謝謝邀請我，我可以去。」"], ["「對不起，星期天 我 鋼琴 學 要，", "「對不起，星期天我要學鋼琴，"], ["去 沒有辦法。」", "我沒辦法去。」"], ["「對不起，星期天 空 有沒有 不確定。", "「抱歉，還不確定星期天是不是有空。"], ["如果 確定，再 告訴(你)。」", "如果確定，再告訴你。」"], ["朋友 七 妹妹 (妹妹)邀請(朋友)，", "妹妹邀請了七個朋友，"], ["來 可以 四，", "四個可以來，"], ["來 沒有辦法 二，", "兩個沒有辦法來，"], ["來 不確定 一。", "一個不確定。"]], "vocab": ["生日", "慶祝", "邀請(你)", "邀請(我)", "傳簡訊", "鋼琴", "彈鋼琴", "對不起", "確定", "演講", "電影", "不確定", "姑姑(爸爸的姊姊)", "姑姑(爸爸的妹妹)", "叔叔"], "patterns": [["邀請者＋被邀請者＋(邀請者)邀請(被邀請者)＋做某事", [["老師 朋友 (老師)邀請(朋友) 演講。", "老師邀請朋友來演講。"], ["我們 老師 (我們)邀請(老師) 拍照 一起。", "我們邀請老師一起拍照。"]]], ["某人＋去＋做某事＋肯定程度", [["妹妹 去 騎腳踏車 確定。", "妹妹確定會去騎腳踏車。"], ["哥哥 去 打棒球 不確定。", "哥哥不確定是否去打棒球。"]]]], "slots": [["對話練習一", "哥哥昨天去歌唱比賽，他邀請朋友一起合唱，邀請妹妹彈鋼琴，邀請爸爸媽媽去看比賽。", [["問：哥哥 朋友 (哥哥)邀請(朋友) 做 什麼？／哥哥邀請朋友做什麼？", "答：他 朋友 (他)邀請(朋友) 唱歌 一起。／他邀請朋友一起唱歌。"], ["哥哥 妹妹 (哥哥)邀請(妹妹) 做 什麼？／哥哥邀請妹妹做什麼？", "他 妹妹 (他)邀請(妹妹) 彈鋼琴。／他邀請妹妹彈鋼琴。"], ["哥哥 爸爸 媽媽 (哥哥)邀請(爸爸媽媽) 做 什麼？／哥哥邀請爸爸媽媽做什麼？", "他 爸爸 媽媽 (他)邀請(爸爸媽媽) 比賽 看。／他邀請爸爸媽媽去看比賽。"]]], ["對話練習二", "妹妹最近不喜歡出門。爸爸約她去餐廳吃飯，她說不確定；哥哥約她去圖書館讀書，她說沒辦法去；弟弟約她去看電影，她馬上答應。", [["問：妹妹 去 外面 吃飯 會？／妹妹會去餐廳吃飯嗎？", "答：她 去 外面 吃飯 不確定。／她不確定要不要去餐廳吃飯。"], ["妹妹 去 圖書館 讀書 會？／妹妹會去圖書館讀書嗎？", "她 去 圖書館 讀書 沒有辦法。／她沒辦法去圖書館讀書。"], ["妹妹 去 電影 欣賞 會？／妹妹會去看電影嗎？", "她 去 電影 欣賞 確定。／她確定會去看電影。"]]], ["看圖說故事", "下週日是奶奶七十歲生日，爺爺邀請家人和朋友到家裡慶生。爸爸、媽媽、哥哥、姊姊和我可以去，叔叔和姑姑不確定，奶奶的朋友沒有辦法去。", [["誰 來 可以？", "爸爸、媽媽、哥哥、姊姊、我 來 可以。"], ["誰 來 不確定？誰 來 沒有辦法？", "叔叔 姑姑 不確定，奶奶 朋友 來 沒有辦法。"]]]], "task_title": "邀請與回應", "cats": [["誰生日", ["妹妹", "哥哥", "姊姊", "奶奶", "朋友"]], ["也邀請誰", ["朋友", "老師", "叔叔", "姑姑", "同學"]], ["活動", ["慶祝生日", "唱歌", "拍照", "吃蛋糕"]], ["時間", ["星期天", "星期六", "明天", "下星期日"]], ["地點", ["家", "學校", "餐廳", "公園"]], ["回應", ["去 可以", "去 不確定", "去 沒有辦法"]], ["原因", ["有空", "要學鋼琴", "要讀書", "有事", "身體不舒服", "不確定有沒有空", "要問媽媽"]], ["聯絡方式", ["傳簡訊", "Line", "視訊"]], ["結尾", ["謝謝邀請我", "再告訴你", "明天見", "生日快樂"]]], "script": [["邀請者", "{3} {0} 生日，想 邀請(你) {4} 來 {2}。", "{3}是{0}的生日，想邀請你來{4}{2}。"], ["朋友", "邀請(我) 謝謝！", "謝謝邀請我！"], ["邀請者", "{1} 我 邀請(他們) 也。", "我也邀請了{1}。"], ["朋友", "我 {6}，所以 {5}。", "我{6}，所以{5}。"], ["邀請者", "好，{7} 聯絡 我們。", "好，我們用{7}聯絡。"], ["朋友", "好，我 記得。", "好，我記得了。"], ["邀請者", "希望 慶生會 順利。", "希望慶生會順利。"], ["朋友", "{8}！", "{8}！"], ["邀請者", "{3} {4} 見 希望。", "希望{3}在{4}見。"], ["朋友", "禮物 我 準備，{0} 給 想。", "我想準備禮物給{0}。"], ["邀請者", "好，謝謝 你。", "好，謝謝你。"]], "extra": [["老師 朋友 邀請(朋友) 演講", "老師邀請朋友演講"], ["我們 老師 邀請(老師) 拍照 一起", "我們邀請老師一起拍照"], ["妹妹 去 騎腳踏車 確定", "妹妹確定去騎腳踏車"], ["哥哥 去 打棒球 不確定", "哥哥不確定去打棒球"], ["妹妹 早上 傳簡訊 開始", "妹妹早上開始傳簡訊"], ["邀請(我) 謝謝 去 可以", "謝謝邀請我可以去"], ["星期天 我 鋼琴 學 要", "星期天我要學鋼琴"], ["朋友 七 妹妹 邀請(朋友)", "妹妹邀請七個朋友"], ["來 可以 四", "四個可以來"], ["如果 確定 再 告訴(你)", "如果確定再告訴你"]], "rules": [{"t": "allow", "i": 5, "iv": ["去 可以"], "j": 6, "jv": ["有空"]}, {"t": "allow", "i": 5, "iv": ["去 不確定"], "j": 6, "jv": ["不確定有沒有空", "要問媽媽"]}, {"t": "allow", "i": 5, "iv": ["去 沒有辦法"], "j": 6, "jv": ["要學鋼琴", "要讀書", "有事", "身體不舒服"]}, {"t": "allow", "i": 5, "iv": ["去 可以"], "j": 8, "jv": ["謝謝邀請我", "明天見", "生日快樂"]}, {"t": "allow", "i": 5, "iv": ["去 不確定"], "j": 8, "jv": ["再告訴你", "謝謝邀請我"]}, {"t": "allow", "i": 5, "iv": ["去 沒有辦法"], "j": 8, "jv": ["謝謝邀請我", "生日快樂"]}, {"t": "allow", "i": 3, "iv": ["星期天", "星期六", "下星期日"], "j": 8, "jv": ["謝謝邀請我", "再告訴你", "生日快樂"]}, {"t": "allow", "i": 0, "iv": ["朋友"], "j": 1, "jv": ["老師", "叔叔", "姑姑", "同學"]}], "examples": {"生日": ["現在 星期天 妹妹 生日。", "這個星期天是妹妹的生日。"], "慶祝": ["想 邀請(你) 家 來 生日 慶祝。」", "想邀請你來我家慶生。」"], "邀請(你)": ["想 邀請(你) 家 來 生日 慶祝。」", "想邀請你來我家慶生。」"], "邀請(我)": ["「邀請(我) 謝謝，我 去 可以。」", "「謝謝邀請我，我可以去。」"], "傳簡訊": ["妹妹 早上 開始 傳簡訊：", "她從早上就開始發簡訊："], "鋼琴": ["「對不起，星期天 我 鋼琴 學 要，", "「對不起，星期天我要學鋼琴，"], "彈鋼琴": ["他 妹妹 (他)邀請(妹妹) 彈鋼琴。", "他邀請妹妹彈鋼琴。"], "對不起": ["「對不起，星期天 我 鋼琴 學 要，", "「對不起，星期天我要學鋼琴，"], "確定": ["妹妹 去 騎腳踏車 確定。", "妹妹確定會去騎腳踏車。"], "演講": ["老師 朋友 (老師)邀請(朋友) 演講。", "老師邀請朋友來演講。"], "電影": ["妹妹 去 電影 欣賞 會？", "妹妹會去看電影嗎？"], "不確定": ["「對不起，星期天 空 有沒有 不確定。", "「抱歉，還不確定星期天是不是有空。"], "姑姑(爸爸的姊姊)": ["這 姑姑(爸爸的姊姊)。", "這是姑姑(爸爸的姊姊)。"], "姑姑(爸爸的妹妹)": ["這 姑姑(爸爸的妹妹)。", "這是姑姑(爸爸的妹妹)。"], "叔叔": ["這 叔叔。", "這是叔叔。"]}};
 const START=U.start;
 
 const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -238,9 +238,11 @@ cleanEdited();
 function substEdited(t,i){
  const refs=new Set([...(U.script[i][1]+U.script[i][2]).matchAll(/\{(\d+)\}/g)].map(m=>+m[1]));
  let cand=[];
+ const ALIAS_SUB={"熱很":"太熱","熱":"太熱","冷很":"太冷","冷":"太冷"};
  U.cats.forEach((c,ci)=>{c[1].forEach(o=>{
    if(!refs.has(ci)&&o.length<2)return;
-   cand.push({ci:ci,o:o,ref:refs.has(ci)?0:1});});});
+   cand.push({ci:ci,o:o,ref:refs.has(ci)?0:1});
+   Object.keys(ALIAS_SUB).forEach(a=>{if(ALIAS_SUB[a]===o)cand.push({ci:ci,o:a,ref:refs.has(ci)?0:1});});});});
  cand.sort((a,b)=>b.o.length-a.o.length||a.ref-b.ref||a.ci-b.ci);
  const seenOpt=new Set();
  cand=cand.filter(cd=>{if(seenOpt.has(cd.o))return false;seenOpt.add(cd.o);return true;});
@@ -260,6 +262,43 @@ function substEdited(t,i){
    out+=(hit.o===target?t.slice(p,p+hitLen):target);p+=hitLen;}
   else{out+=t[p];p++;}}
  return out;}
+/* logic-constraints: dependency rules so every random/picked combination is a coherent dialogue.
+   allow: if cat i is one of iv, cat j must be one of jv.  neq: cats c[0],c[1] must differ.
+   fixSel repairs violations by adjusting the side the user did not just pick (auto-adjust),
+   and cats already repaired in this pass are protected so repairs propagate instead of looping. */
+function ruleBad(r){
+ if(r.t==="neq")return U.cats[r.c[0]][1][sel[r.c[0]]]===U.cats[r.c[1]][1][sel[r.c[1]]];
+ if(r.t==="allow")return r.iv.includes(U.cats[r.i][1][sel[r.i]])&&!r.jv.includes(U.cats[r.j][1][sel[r.j]]);
+ return false;}
+function setAllowed(ci,vals,randomize){
+ const opts=U.cats[ci][1],idxs=vals.map(v=>opts.indexOf(v)).filter(x=>x>=0);
+ if(!idxs.length||idxs.includes(sel[ci]))return false;
+ sel[ci]=randomize?idxs[Math.floor(Math.random()*idxs.length)]
+  :idxs.reduce((b,x)=>Math.abs(x-sel[ci])<Math.abs(b-sel[ci])?x:b,idxs[0]);
+ return true;}
+function fixSel(changed,randomize){
+ sel=sel.map((s,i)=>Math.max(0,Math.min(U.cats[i][1].length-1,s|0)));
+ const prot=new Set(changed>=0?[changed]:[]);let adjusted=false;
+ for(let iter=0;iter<60;iter++){
+  let any=false;
+  for(const r of (U.rules||[])){
+   if(!ruleBad(r))continue;any=true;adjusted=true;let target;
+   if(r.t==="neq"){
+    target=prot.has(r.c[0])?r.c[1]:prot.has(r.c[1])?r.c[0]:r.c[1];
+    const other=target===r.c[0]?r.c[1]:r.c[0],ov=U.cats[other][1][sel[other]];
+    setAllowed(target,U.cats[target][1].filter(o=>o!==ov),randomize);
+   }else if(prot.has(r.j)&&!prot.has(r.i)){
+    target=r.i;const curJ=U.cats[r.j][1][sel[r.j]];
+    const ok=U.cats[r.i][1].filter(val=>(U.rules||[]).every(rr=>
+     !(rr.t==="allow"&&rr.i===r.i&&rr.j===r.j&&rr.iv.includes(val))||rr.jv.includes(curJ)));
+    setAllowed(r.i,ok,randomize);
+   }else{target=r.j;setAllowed(r.j,r.jv,randomize);}
+   prot.add(target);
+  }
+  if(!any)break;
+ }
+ return adjusted;}
+/* end logic-constraints */
 function scriptLines(){return U.script.map((l,i)=>edited[i]
  ?{role:edited[i].role||l[0],g:fill(substEdited(edited[i].g,i)),z:fill(substEdited(edited[i].z,i))}
  :{role:l[0],g:fill(l[1]),z:fill(l[2])});}
@@ -272,15 +311,17 @@ function renderScript(){const lines=scriptLines(),seen={};$("#lineCount").textCo
   (editing?'<input value="'+l.g.replace(/"/g,"&quot;")+'" onchange="editLine('+i+',\'g\',this.value)"><input value="'+l.z.replace(/"/g,"&quot;")+'" onchange="editLine('+i+',\'z\',this.value)">'
           :'<div class="g">'+l.g+(edited[i]?' <span class="small">（已修改）</span>':"")+'</div><div class="z">'+l.z+'</div>')+"</div></div>").join("");
  $("#roleLegend").innerHTML=Object.keys(seen).map(r=>'<span class="line r'+seen[r]+'"><span class="role">'+r+'</span></span>').join("");}
-function pick(i,j){cleanEdited();sel[i]=j;renderCats();renderScript();save();}
-function randomCats(){cleanEdited();sel=U.cats.map(c=>Math.floor(Math.random()*c[1].length));renderCats();renderScript();save();}
+function pick(i,j){cleanEdited();sel[i]=j;const adj=fixSel(i,false);renderCats();renderScript();save();if(adj)$("#saveMsg").textContent="已自動調整成合邏輯的組合（本機保存）";}
+function randomCats(){cleanEdited();sel=U.cats.map(c=>Math.floor(Math.random()*c[1].length));fixSel(-1,true);renderCats();renderScript();save();}
 function resetScript(){edited={};renderScript();save();}
 function toggleEdit(){editing=!editing;$("#editBtn").textContent=editing?"完成編輯":"編輯劇本";renderScript();}
 function unfill(t,i){const refs=[...new Set([...(U.script[i][1]+U.script[i][2]).matchAll(/\{(\d+)\}/g)].map(m=>+m[1]))];
  refs.sort((a,b)=>U.cats[b][1][sel[b]].length-U.cats[a][1][sel[a]].length);
- refs.forEach(c=>{t=t.split(U.cats[c][1][sel[c]]).join("{"+c+"}");});return t;}
+ const ALIAS_SUB={"熱很":"太熱","熱":"太熱","冷很":"太冷","冷":"太冷"};
+ refs.forEach(c=>{t=t.split(U.cats[c][1][sel[c]]).join("{"+c+"}");
+  Object.keys(ALIAS_SUB).forEach(a=>{if(ALIAS_SUB[a]===U.cats[c][1][sel[c]])t=t.split(a).join("{"+c+"}");});});return t;}
 function editLine(i,k,v){const cur=edited[i]||{role:U.script[i][0],g:U.script[i][1],z:U.script[i][2]};
  cur[k]=unfill(v,i);edited[i]=cur;
  if(cur.g===U.script[i][1]&&cur.z===U.script[i][2])delete edited[i];save();}
-renderCats();renderScript();
+fixSel(-1,false);renderCats();renderScript();
 </script></body></html>
