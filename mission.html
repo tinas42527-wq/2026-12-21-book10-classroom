@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第10冊綜合任務卡｜狗狗健康守護隊</title><style>:root{--c1:#fdf2f8;--c2:#f3e8fd;--ac:#b04a8a;--dark:#6b2d54}
+<title>第10冊綜合任務卡｜陪妹妹過生日</title><style>:root{--c1:#fdf2f8;--c2:#f3e8fd;--ac:#b04a8a;--dark:#6b2d54}
 *{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,var(--c1),#fff 55%,var(--c2));color:#333;min-height:100vh}
 header{padding:22px 16px 10px;text-align:center}h1{margin:6px 0;color:var(--dark);font-size:clamp(24px,5vw,38px)}
 .badge{display:inline-block;background:#fff;border:2px solid var(--ac);color:var(--dark);border-radius:999px;padding:2px 14px;font-weight:700}
@@ -33,6 +33,12 @@ button:disabled{opacity:.45;cursor:default}
 .line{display:flex;gap:10px;padding:9px 12px;background:var(--c1);border-radius:14px;margin:6px 0;align-items:flex-start}
 .role{flex:0 0 auto;background:var(--ac);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
 .line .g{font-weight:700;color:var(--dark);font-size:18px}.line .z{color:#555}
+.line.r0{background:#f3e8fd;border-left:6px solid #8b5cf6}.line.r0 .role{background:#8b5cf6}.line.r0 .g{color:#5b3a8e}
+.line.r1{background:#e3f0fd;border-left:6px solid #3d7fc4}.line.r1 .role{background:#3d7fc4}.line.r1 .g{color:#2e4a66}
+.line.r2{background:#dcf5ec;border-left:6px solid #1f8a7a}.line.r2 .role{background:#1f8a7a}.line.r2 .g{color:#14524a}
+.line.r3{background:#ffe4ec;border-left:6px solid #d94f7e}.line.r3 .role{background:#d94f7e}.line.r3 .g{color:#8a2d4a}
+.line.r4{background:#fff3d6;border-left:6px solid #d97706}.line.r4 .role{background:#d97706}.line.r4 .g{color:#7c4a12}
+.rolelegend{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.rolelegend .line{margin:0;padding:4px 10px}
 .line input{width:100%;font:inherit;padding:6px;border-radius:8px;border:1px solid #ccc;margin:2px 0}
 .cat{margin:10px 0}.cat b{color:var(--dark)}
 details{background:#fff;border:2px solid var(--c2);border-radius:16px;padding:12px 16px;margin:12px 0}
@@ -81,7 +87,7 @@ footer{text-align:center;padding:20px}footer a{color:var(--dark);font-weight:800
 <section id="culture"><h2>聾人文化總覽</h2><div id="cultureBox"></div></section>
 <section id="challenge"><h2>綜合大挑戰劇本</h2>
 <p class="small">跨五單元隨機組合：邀請朋友 → 買蛋糕 → 準備慶生會 → 唱生日快樂歌 → 許願。</p>
-<button class="primary" onclick="challenge()">隨機一組</button><div id="challengeBox"></div></section>
+<button class="primary" onclick="challenge()">隨機一組</button><div class="rolelegend" id="challengeLegend"></div><div id="challengeBox"></div></section>
 </main>
 <footer><a href="index.html">← 回入口網站（選其他單元）</a></footer>
 <div id="lb"><img alt=""><div class="cap"></div></div>
@@ -107,6 +113,8 @@ async function vocabImg(word){const idx=await imgIndex();
 function lightbox(src,cap){const lb=$("#lb");lb.querySelector("img").src=src;
  lb.querySelector(".cap").textContent=cap||"";lb.style.display="flex";}
 document.addEventListener("click",e=>{if(e.target.id==="lb")e.target.style.display="none";});
+/* 對話角色配色：粉紫/粉藍/粉綠/桃粉/黃粉，常用角色固定色，同頁同角色同色、不同角色不同色 */
+function roleClass(role,seen){if(!(role in seen)){const pref={"妹妹":0,"朋友":1,"老闆":2,"我":3,"大家":4,"邀請者":0,"客人":1,"家人":3};const used=Object.values(seen);let i=pref[role];if(i===undefined||used.includes(i)){i=used.length>=5?Object.keys(seen).length%5:0;while(used.length<5&&used.includes(i))i=(i+1)%5;}seen[role]=i;}return "r"+seen[role];}
 
 const LS="book10-mission";let done={};
 try{done=JSON.parse(localStorage.getItem(LS)||"{}");}catch(_ ){}
@@ -139,12 +147,26 @@ $("#cultureMap").innerHTML=ST.map(s=>"<p><b>第"+s.n+"單元〈"+s.culture[0]+"�
 $("#cultureBox").innerHTML=ST.map((s,si)=>'<div class="qa" style="background:linear-gradient(135deg,'+s.c1+',#fff)"><h3>第'+s.n+'單元・'+s.title+'：'+s.culture[0]+'</h3><p>'+s.culture[1]+'</p>'+
  s.culture[2].map((q,qi)=>"<p><b>問題與討論 "+(qi+1)+"：</b>"+q+'</p><button onclick="showCard('+si+','+(4+qi)+')">去抽這一站的文化任務卡 →</button>').join("")+"</div>").join("");
 function challenge(){const pick=a=>a[Math.floor(Math.random()*a.length)];
- const who=pick(["爸爸","媽媽","哥哥","姊姊"]),sym=pick(["發燒","拉肚子","咳嗽","頭痛"]),
- treat=pick(["糖果","餅乾","巧克力"]),place=pick(["公園","學校","動物園"]);
- const lines=[["我","狗 身體 不對 好像，"+sym+"。"],["我",who+" 帶 狗 去 看醫生。"],
-  ["醫生","食物 注意 要，服藥 按時 要。"],["我","狗 乖，服藥 快，吃 完 "+treat+" 給(你) 吃，好不好？"],
-  ["我","狗 病 痊癒，"+place+" 陪(我)去 玩 可以！"],
-  ["我","聾人 看醫生，手語翻譯員 申請 陪同 可以。"]];
- $("#challengeBox").innerHTML=lines.map(l=>'<div class="line"><span class="role">'+l[0]+'</span><div class="g">'+l[1]+'</div></div>').join("");}
+ const flavor=pick(["草莓","巧克力","奶油"]),size=pick(["八吋","十吋","十二吋"]),
+ food=pick(["玉米濃湯","漢堡","披薩"]),balloons=pick(["十個","二十個","三十個"]),
+ gift=pick(["腳踏車","玩具","卡片","花"]),from=pick(["國外","學校","臺北"]),
+ wish1=pick(["溜直排輪 學 會","游泳 學 會","騎腳踏車 學 會","鋼琴 學 會"]),
+ wish2=pick(["記錄 機器 發明","機器人 發明","故事書 寫 完"]);
+ const lines=[
+  ["妹妹","現在 星期天 我 生日，想 邀請(你) 家 來 生日 慶祝。","這個星期天是我的生日，想邀請你來我家慶生。"],
+  ["朋友","邀請(我) 謝謝，我 去 可以！","謝謝邀請我，我可以去！"],
+  ["妹妹","麵包店 蛋糕 自己 選 要。","我要去麵包店自己選蛋糕。"],
+  ["老闆","你好，蛋糕 選 要 什麼？","你好，要選什麼蛋糕？"],
+  ["妹妹",flavor+" 蛋糕 "+size+"，我 決定 買。蠟燭 八 要。","我決定買"+size+flavor+"蛋糕，需要八根蠟燭。"],
+  ["我","星期天 早上 我們 慶生會 開始 準備，客廳 布置 我 幫忙。","星期天早上我們開始準備慶生會，我幫忙布置客廳。"],
+  ["我",food+" 媽媽 煮 準備，氣球 "+balloons+" 我 準備 有。","媽媽準備煮"+food+"，我準備了"+balloons+"氣球。"],
+  ["朋友","我 "+from+" 來，"+gift+" 給(你)。生日 快樂！","我從"+from+"來，"+gift+"送給你。生日快樂！"],
+  ["大家","客廳 大家 坐++，生日 快樂 唱 一起：祝(你) 生日 快樂！","大家坐在客廳一起唱生日快樂歌：祝你生日快樂！"],
+  ["妹妹","我 驚訝 感動，覺得 自己 幸福。","我驚訝又感動，覺得自己好幸福。"],
+  ["妹妹","我 宣布：願望 第一 "+wish1+" 趕快，第二 "+wish2+" 得到，第三 秘密。","我宣布：第一個願望是早日"+wish1.replace(/ /g,"")+"，第二個願望是成功"+wish2.replace(/ /g,"")+"，第三個是秘密。"],
+  ["妹妹","蠟燭 吹(蠟燭) 熄滅(蠟燭)。你們 笑 快樂 我 留 要，長大 以後 再 回憶 可以。","我把蠟燭吹熄。我要留住你們的笑聲和快樂，長大以後可以再回憶。"],
+  ["大家","我們 蛋糕 吃 聊天 吃 聊天。生日 快樂，每天 開心！","我們邊吃蛋糕邊聊天。生日快樂，天天開心！"]];
+ const seen={};$("#challengeBox").innerHTML=lines.map(l=>'<div class="line '+roleClass(l[0],seen)+'"><span class="role">'+l[0]+'</span><div style="flex:1"><div class="g">'+l[1]+'</div><div class="z">'+l[2]+'</div></div></div>').join("");
+ $("#challengeLegend").innerHTML=Object.keys(seen).map(r=>'<span class="line r'+seen[r]+'"><span class="role">'+r+'</span></span>').join("");}
 setStation(0);progress();challenge();
 </script></body></html>
