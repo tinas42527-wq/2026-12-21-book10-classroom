@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第10冊第2單元 買蛋糕｜臺灣手語互動網頁</title>
+<style>:root{--c1:#fff3d6;--c2:#ffd9c9;--ac:#d97706;--dark:#7c4a12}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,var(--c1),#fff 55%,var(--c2));color:#333;min-height:100vh}
+header{padding:22px 16px 10px;text-align:center}h1{margin:6px 0;color:var(--dark);font-size:clamp(24px,5vw,38px)}
+.badge{display:inline-block;background:#fff;border:2px solid var(--ac);color:var(--dark);border-radius:999px;padding:2px 14px;font-weight:700}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-bottom:2px solid var(--c2)}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--dark);background:var(--c1);border:1.5px solid var(--ac);padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px}
+nav a.home{background:var(--ac);color:#fff}
+main{max-width:980px;margin:0 auto;padding:14px 14px 60px}
+section{background:rgba(255,255,255,.88);border-radius:20px;padding:20px;margin:18px 0;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+h2{color:var(--dark);margin:0 0 12px;font-size:24px}h3{color:var(--dark)}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--ac);background:#fff;color:var(--dark);border-radius:999px;padding:7px 16px;font-weight:700;margin:3px}
+button.primary{background:var(--ac);color:#fff}button.sel{background:var(--ac);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.vwrap{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:16px;background:#000}
+.vwrap iframe{position:absolute;top:0;left:0;width:300%;height:300%;border:0;transform:scale(.3333);transform-origin:top left}
+.vph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(140deg,var(--ac),var(--dark));font-size:20px;font-weight:700;text-align:center;padding:20px}
+.sent{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;margin:6px 0;background:var(--c1)}
+.sent .g{font-size:20px;font-weight:700;color:var(--dark)}.sent .z{color:#555;margin-top:2px}
+.sent button{flex:0 0 auto}.hidezh .z{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.card{background:#fff;border:2px solid var(--c2);border-radius:16px;padding:10px;text-align:center;cursor:pointer}
+.card img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#fafafa}
+.card .w{font-weight:800;color:var(--dark);font-size:18px;margin-top:6px}.card .noimg{aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:#999;background:#fafafa;border-radius:10px}
+.chips button.sel{background:var(--ac);color:#fff}
+.qa{background:var(--c1);border-radius:14px;padding:12px;margin:8px 0}.qa .a{display:none;margin-top:6px;color:var(--dark);font-weight:700}
+.slotimg{width:100%;border-radius:16px;margin:10px 0;cursor:zoom-in}
+.empty{border:2px dashed var(--ac);border-radius:16px;padding:26px;text-align:center;color:#777;margin:10px 0;background:#fff}
+.tok{font-size:19px;padding:9px 18px}.tok.used{opacity:.3}.tok.right{background:#c8f2c8}.tok.wrong{background:#ffd6d6}
+.ansbox{min-height:58px;border:2px dashed var(--ac);border-radius:14px;padding:8px;margin:10px 0;background:#fff}
+.line{display:flex;gap:10px;padding:9px 12px;background:var(--c1);border-radius:14px;margin:6px 0;align-items:flex-start}
+.role{flex:0 0 auto;background:var(--ac);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
+.line .g{font-weight:700;color:var(--dark);font-size:18px}.line .z{color:#555}
+.line input{width:100%;font:inherit;padding:6px;border-radius:8px;border:1px solid #ccc;margin:2px 0}
+.cat{margin:10px 0}.cat b{color:var(--dark)}
+details{background:#fff;border:2px solid var(--c2);border-radius:16px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:800;color:var(--dark);font-size:18px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:99;flex-direction:column}
+#lb img{max-width:94vw;max-height:84vh;border-radius:12px}#lb .cap{color:#fff;font-size:22px;font-weight:800;margin-top:10px}
+.confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:98;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.7}}
+footer{text-align:center;padding:20px}footer a{color:var(--dark);font-weight:800}
+.small{color:#777;font-size:14px}
+.tok{cursor:pointer;border-radius:7px;padding:1px 3px}.tok:hover,.tok:active{background:#fff;box-shadow:inset 0 -2px 0 var(--ac)}
+#pop{position:fixed;inset:0;background:rgba(40,25,45,.72);display:none;place-items:center;z-index:100;padding:16px}
+#pop .box{background:#fff;border-radius:20px;padding:16px;max-width:420px;width:100%;text-align:center;position:relative;box-shadow:0 10px 34px rgba(60,30,80,.35)}
+#pop .badge2{display:inline-block;background:var(--c1);color:var(--dark);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+#pop .word{font-size:28px;font-weight:800;margin:8px 0;color:var(--dark)}
+#pop img{width:100%;max-height:50vh;object-fit:contain;background:#fdf7fa;border-radius:14px}
+#pop .noimg{padding:40px 0;color:#a08aa8;font-size:18px;background:#fdf7fa;border-radius:14px}
+#pop .ex{margin-top:12px;background:var(--c1);border-radius:14px;padding:10px 12px;text-align:left}
+#pop .ex .lab{font-size:13px;font-weight:800;color:var(--ac)}
+#pop .ex .g{font-size:19px;font-weight:700;color:var(--dark);margin-top:2px}
+#pop .ex .z{color:#555;margin-top:2px}
+#pop .x{position:absolute;top:8px;right:8px;width:36px;height:36px;padding:0;border-radius:50%;font-size:18px}.score{font-weight:800;color:var(--dark);font-size:18px}
+</style></head><body>
+<header><span class="badge">臺灣手語 第10冊《妹妹過生日》・浪漫黃粉</span>
+<h1>第2單元 買蛋糕</h1><div class="small">教師上課用互動網頁（GitHub 版）</div></header>
+<nav><a class="home" href="index.html">← 回入口網站</a><a href="#video">課文影片</a><a href="#lesson">課文</a><a href="#vocab">手語詞彙</a><a href="#act">綜合活動</a><a href="#order">語序練習</a><a href="#task">任務卡</a></nav>
+<main>
+<section id="video"><h2>課文影片（教育部）</h2>
+<div class="vwrap" id="vwrap"><div class="vph">點下方按鈕載入影片<br>載入後請按播放鍵</div></div>
+<div style="margin-top:10px"><button class="primary" onclick="playVideo(START)">▶ 觀看課文影片</button>
+<button onclick="playVideo(0)">▶ 從頭播放（含詞彙教學）</button>
+<button onclick="stopVideo()">停止播放</button>
+<a href="https://drive.google.com/file/d/1kDwIV7v4X8hm59EC2CjmOj5kv8TN0hsB/view" target="_blank" rel="noopener"><button>在 Google Drive 開啟</button></a></div>
+<div id="vpanel"></div><p class="small">逐句播放：點課文每句右邊的「▶ 影片」，只播那一句、播完自動停（Drive 預覽不會自動播放，載入後請按播放鍵）。</p></section>
+<section id="lesson"><h2>課文</h2>
+<button class="primary" id="hideBtn" onclick="toggleZh()">隱藏中文翻譯</button>
+<div id="lessonBox"></div></section>
+<section id="vocab"><h2>手語詞彙</h2><p class="small">圖片來自學習網站共用雲端，捲到才載入；點圖放大投影。</p>
+<div class="grid" id="vocabGrid"></div></section>
+<section id="act"><h2>綜合活動</h2><div id="patterns"></div>
+<div class="chips" id="slotBtns"></div><div id="slotBox"></div></section>
+<section id="order"><h2>手語語序練習</h2>
+<p>看中文句子，點選詞彙卡排成手語語序。</p>
+<div class="score" id="score"></div><h3 id="qTitle"></h3><div id="qZh" style="font-size:20px;font-weight:700"></div>
+<div class="ansbox" id="ansBox"></div><div id="tokBox"></div>
+<div><button class="primary" onclick="checkOrder()">檢查答案</button>
+<button onclick="resetOrder()">重來</button><button onclick="showAns()">看答案</button>
+<button onclick="moveQ(-1)">上一題</button><button onclick="moveQ(1)">下一題</button></div>
+<div id="orderMsg" style="margin-top:8px;font-weight:700"></div></section>
+<section id="task"><h2>任務卡〈麵包店的蛋糕選購單〉</h2>
+<p class="small">選每一類的選項，對話劇本會即時跟著換；劇本可手動修改，保存在這台裝置的瀏覽器（localStorage）。</p>
+<div id="cats"></div>
+<div><button class="primary" onclick="randomCats()">隨機換一組</button>
+<button onclick="resetScript()">還原預設劇本</button>
+<button id="editBtn" onclick="toggleEdit()">編輯劇本</button>
+<span class="small" id="saveMsg"></span></div>
+<h3>對話劇本（<span id="lineCount"></span> 句）</h3><div id="scriptBox"></div></section>
+</main>
+<footer><a href="index.html">← 回入口網站（選其他單元）</a></footer>
+<div id="lb"><img alt=""><div class="cap"></div></div>
+<div id="pop" onclick="if(event.target===this)closePop()"><div class="box">
+<button class="x" onclick="closePop()" aria-label="關閉">✕</button>
+<div class="badge2" id="popbadge"></div><div class="word" id="popword"></div>
+<div id="popbody"><div class="noimg">載入中…</div></div>
+<div class="ex"><div class="lab">例句</div><div class="g" id="popExG"></div><div class="z" id="popExZ"></div></div>
+</div></div>
+<script>
+const U={"n": 2, "title": "買蛋糕", "video": "1kDwIV7v4X8hm59EC2CjmOj5kv8TN0hsB", "start": 208, "times": [218.7, 224.6, 230.8, 235.6, 243.7, 249.9, 257.5, 263.9, 268.2, 271.8, 276.2, 280.2, 284.1, 286.1], "lesson": [["星期日 妹妹 八歲 生日，", "星期天是妹妹八歲的生日，"], ["她 蛋糕 自己 選 要。", "她要自己選蛋糕。"], ["麵包店 蛋糕 各式各樣 有，", "麵包店裡有各式各樣的蛋糕，"], ["奶油 草莓 巧克力 全部 有，", "奶油、草莓和巧克力全部都有，"], ["她 草莓 蛋糕 決定 買。", "她決定要買草莓蛋糕。"], ["蛋糕 吋 八 媽媽 想 買，", "媽媽想買八吋的蛋糕，"], ["妹妹 想到 朋友 家 來 會，", "妹妹想到朋友會來家裡，"], ["蛋糕 吋 八 小，", "八吋的蛋糕太小了，"], ["吋 十二 大，", "十二吋的蛋糕太大了，"], ["吋 十 適合 棒。", "十吋的蛋糕剛剛好。"], ["付錢，妹妹 老闆 問(妹妹)：", "付錢時，老闆問妹妹："], ["「你 現在 幾歲？」", "「你今年幾歲？」"], ["妹妹 回答：", "妹妹回答："], ["「我 現在 八歲，蠟燭 八 要。」", "「我今年八歲，我需要八根蠟燭。」"]], "vocab": ["蛋糕", "選", "麵包店", "自己", "奶油", "草莓", "決定", "確定", "吋", "想到", "適合", "幾歲", "蠟燭", "衣服"], "patterns": [["物＋人＋想＋買", [["蛋糕 妹妹 想 買。", "妹妹想買蛋糕。"], ["書包 哥哥 想 買。", "哥哥想買書包。"]]], ["人＋覺得＋事物＋狀態", [["爸爸 覺得 蛋糕 小。", "爸爸覺得蛋糕太小了。"], ["妹妹 覺得 書包 大。", "妹妹覺得書包太大了。"]]]], "slots": [["對話練習一", "爸爸、哥哥和妹妹想買什麼蛋糕？爸爸想買奶油蛋糕，哥哥想買巧克力蛋糕，妹妹想買草莓蛋糕。", [["問：爸爸 想 買 什麼？／爸爸想買什麼？", "答：奶油 蛋糕 他 想 買。／他想買奶油蛋糕。"], ["哥哥 想 買 什麼？／哥哥想買什麼？", "巧克力 蛋糕 他 想 買。／他想買巧克力蛋糕。"], ["妹妹 想 買 什麼？／妹妹想買什麼？", "草莓 蛋糕 她 想 買。／她想買草莓蛋糕。"]]], ["對話練習二", "哥哥、弟弟和妹妹覺得衣服大小可以嗎？妹妹覺得太大了，哥哥覺得太小了，弟弟覺得剛剛好。", [["問：衣服 妹妹 覺得 大 小 可以？／妹妹覺得衣服大小可以嗎？", "答：她 覺得 衣服 大。／她覺得衣服太大了。"], ["衣服 哥哥 覺得 大 小 可以？／哥哥覺得衣服大小可以嗎？", "他 覺得 衣服 小。／他覺得衣服太小了。"], ["衣服 弟弟 覺得 大 小 可以？／弟弟覺得衣服大小可以嗎？", "他 覺得 衣服 適合 棒。／他覺得衣服剛剛好。"]]], ["看圖說故事", "星期日是妹妹生日，她和媽媽去買蛋糕。媽媽想買八吋草莓蛋糕，妹妹覺得太小，想買十二吋巧克力蛋糕。", [["媽媽 想 買 什麼？", "八吋 草莓 蛋糕 她 想 買。"], ["妹妹 覺得 怎麼？", "八吋 小，十二吋 巧克力 她 想 買。"]]]], "task_title": "麵包店的蛋糕選購單", "cats": [["誰生日", ["妹妹", "哥哥", "姊姊", "媽媽", "奶奶"]], ["口味", ["草莓", "巧克力", "奶油"]], ["尺寸", ["六吋", "八吋", "十吋", "十二吋", "十四吋"]], ["感覺", ["太小", "太大", "剛剛好", "適合"]], ["為什麼選這個大小", ["朋友會來", "家人少", "很多人來", "自己吃"]], ["蛋糕上寫的字", ["生日快樂", "不用寫字", "妹妹名字", "祝你快樂"]], ["年齡", ["六歲", "七歲", "八歲", "九歲", "十歲", "十一歲", "十二歲"]], ["蠟燭", ["要蠟燭", "不要蠟燭"]], ["取蛋糕時間", ["今天", "星期日", "明天", "下午"]]], "script": [["老闆", "你好，蛋糕 選 要 什麼？", "你好，要選什麼蛋糕？"], ["客人", "{0} 生日，{1} 蛋糕 我 想 買。", "{0}生日，我想買{1}蛋糕。"], ["老闆", "{2} 可以？", "{2}可以嗎？"], ["客人", "我 覺得 {2} {3}，因為 {4}。", "我覺得{2}{3}，因為{4}。"], ["老闆", "好，{2} {1} 蛋糕。", "好，{2}{1}蛋糕。"], ["客人", "蛋糕 上 字 {5}，好不好？", "蛋糕上寫「{5}」，好不好？"], ["老闆", "好。你 現在 幾歲？", "好。你今年幾歲？"], ["客人", "我 現在 {6}，蠟燭 {7}。", "我今年{6}，{7}。"], ["老闆", "蛋糕 {8} 拿 可以。", "蛋糕{8}可以拿。"], ["客人", "謝謝老闆！", "謝謝老闆！"]], "extra": [["蛋糕 妹妹 想 買", "妹妹想買蛋糕"], ["書包 哥哥 想 買", "哥哥想買書包"], ["爸爸 覺得 蛋糕 小", "爸爸覺得蛋糕太小"], ["妹妹 覺得 書包 大", "妹妹覺得書包太大"], ["麵包店 蛋糕 各式各樣 有", "麵包店有各式各樣的蛋糕"], ["她 草莓 蛋糕 決定 買", "她決定買草莓蛋糕"], ["吋 十 適合 棒", "十吋剛剛好"], ["你 現在 幾歲", "你今年幾歲"], ["我 現在 八歲 蠟燭 八 要", "我八歲要八根蠟燭"], ["衣服 她 覺得 大", "她覺得衣服太大"]], "examples": {"蛋糕": ["她 蛋糕 自己 選 要。", "她要自己選蛋糕。"], "選": ["她 蛋糕 自己 選 要。", "她要自己選蛋糕。"], "麵包店": ["麵包店 蛋糕 各式各樣 有，", "麵包店裡有各式各樣的蛋糕，"], "自己": ["她 蛋糕 自己 選 要。", "她要自己選蛋糕。"], "奶油": ["奶油 草莓 巧克力 全部 有，", "奶油、草莓和巧克力全部都有，"], "草莓": ["奶油 草莓 巧克力 全部 有，", "奶油、草莓和巧克力全部都有，"], "決定": ["她 草莓 蛋糕 決定 買。", "她決定要買草莓蛋糕。"], "確定": ["這 確定。", "這是確定。"], "吋": ["蛋糕 吋 八 媽媽 想 買，", "媽媽想買八吋的蛋糕，"], "想到": ["妹妹 想到 朋友 家 來 會，", "妹妹想到朋友會來家裡，"], "適合": ["吋 十 適合 棒。", "十吋的蛋糕剛剛好。"], "幾歲": ["「你 現在 幾歲？」", "「你今年幾歲？」"], "蠟燭": ["我 現在 八歲 蠟燭 八 要", "我八歲要八根蠟燭"], "衣服": ["衣服 她 覺得 大", "她覺得衣服太大"]}};
+const START=U.start;
+
+const FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function confetti(){const cols=["#f9a8d4","#c4b5fd","#fde68a","#93c5fd","#6ee7b7","#fca5a5"];
+ for(let i=0;i<70;i++){const d=document.createElement("div");d.className="confetti";
+  d.style.left=Math.random()*100+"vw";d.style.background=cols[i%cols.length];
+  d.style.animationDelay=(Math.random()*.5)+"s";d.style.borderRadius=Math.random()>.5?"50%":"2px";
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3000);}}
+let _idx=null;
+async function imgIndex(){if(_idx)return _idx;
+ const r=await fetch(FB+"/imagesIndex.json");const d=await r.json();_idx={};
+ Object.values(d||{}).forEach(v=>{(v.names||[]).forEach(n=>{_idx[n]=v.id;});});return _idx;}
+const ALIAS={"邀請(你)":"邀請你","邀請(我)":"邀請我","鋼琴":"彈鋼琴","姑姑(爸爸的姊姊)":"姑姑爸爸的姊姊","姑姑(爸爸的妹妹)":"姑姑爸爸的妹妹","決定":"決定確定","送(他)":"送他","祝福":"祝福祝","祝":"祝福祝","帽子":"帽子戴帽子","戴帽子":"帽子戴帽子","國外":"國外外國","外國":"國外外國","戴眼鏡":"戴眼鏡眼鏡","眼鏡":"戴眼鏡眼鏡","溜直排輪":"溜直排輪直排輪","直排輪":"溜直排輪直排輪","熄滅(蠟燭)":"熄滅蠟燭","快樂":"快樂開心","開心":"快樂開心"};
+async function vocabImg(word){const idx=await imgIndex();
+ const id=idx[word]||idx[ALIAS[word]||""];if(!id)return null;
+ const r=await fetch(FB+"/images/"+id+".json");const d=await r.json();
+ return d&&(d.data||d.url||null);}
+function lightbox(src,cap){const lb=$("#lb");lb.querySelector("img").src=src;
+ lb.querySelector(".cap").textContent=cap||"";lb.style.display="flex";}
+document.addEventListener("click",e=>{if(e.target.id==="lb")e.target.style.display="none";});
+
+/* video */
+let vTimer=null,vLoadCb=null;
+function videoLoaded(){if(vLoadCb){const f=vLoadCb;vLoadCb=null;f();}}
+function playVideo(t,cb){clearTimeout(vTimer);vLoadCb=cb||null;$("#vpanel").innerHTML="";
+ $("#vwrap").innerHTML='<iframe allow="autoplay; fullscreen" allowfullscreen onload="videoLoaded()" src="https://drive.google.com/file/d/'+U.video+'/preview?autoplay=1#t='+t+'"></iframe>';}
+function stopVideo(){clearTimeout(vTimer);vLoadCb=null;$("#vpanel").innerHTML="";
+ $("#vwrap").innerHTML='<div class="vph">影片已停止<br>點下方按鈕重新載入</div>';}
+function playSentence(i){document.getElementById("video").scrollIntoView({behavior:"smooth"});
+ const end=(i+1<U.times.length?U.times[i+1]:U.times[i]+6)+1.5;
+ $("#vpanel").innerHTML="<p class='score'>第"+(i+1)+"句載入中…載入後請按播放鍵</p>";
+ /* 計時從播放器載入完成才開始（比照原學習網站），不能從點按鈕就計時：
+    Drive 預覽不會自動播放，載入＋按播放常超過一句長度，提早計時會在句子播完前就停掉 */
+ playVideo(U.times[i],()=>{
+  $("#vpanel").innerHTML="<p class='score'>第"+(i+1)+"句播放中…請按播放鍵</p>";
+  clearTimeout(vTimer);vTimer=setTimeout(()=>{stopVideo();
+   $("#vpanel").innerHTML="<p class='score'>第"+(i+1)+"句播完了</p><button class='primary' onclick='playSentence("+i+")'>重播這一句</button>"+
+   (i+1<U.times.length?"<button onclick='playSentence("+(i+1)+")'>下一句</button>":"");},(end-U.times[i])*1000);});}
+/* lesson */
+function glossHtml(g){return g.split(/\s+/).map(t=>{const w=t.replace(/[，。！？、：；「」『』…]/g,"");
+  return '<span class="tok" data-w="'+w+'" title="點看圖片和例句">'+t+'</span>';}).join(" ");}
+$("#lessonBox").innerHTML='<p class="small">點課文詞彙看圖片和例句</p>'+U.lesson.map((s,i)=>'<div class="sent"><div style="flex:1"><div class="g">'+glossHtml(s[0])+'</div><div class="z">'+s[1]+'</div></div><button onclick="playSentence('+i+')">▶ 影片</button></div>').join("");
+document.addEventListener("click",e=>{const t=e.target.closest(".tok");if(t)showVocab(t.dataset.w);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePop();});
+let zhHidden=false;
+function toggleZh(){zhHidden=!zhHidden;$("#lessonBox").classList.toggle("hidezh",zhHidden);
+ $("#hideBtn").textContent=zhHidden?"顯示中文翻譯":"隱藏中文翻譯";}
+/* vocab lazy */
+$("#vocabGrid").innerHTML=U.vocab.map(w=>'<div class="card" data-w="'+w+'"><div class="noimg">載入中…</div><div class="w">'+w+'</div></div>').join("");
+const io=new IntersectionObserver(es=>{es.forEach(async e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+ const w=e.target.dataset.w;try{const src=await vocabImg(w);
+  if(src){e.target.querySelector(".noimg").outerHTML='<img alt="'+w+'" src="'+src+'">';e.target.dataset.src=src;}
+  else e.target.querySelector(".noimg").textContent="尚無圖片";
+  e.target.onclick=()=>showVocab(w,e.target.dataset.src);
+ }catch(_ ){e.target.querySelector(".noimg").textContent="載入失敗";e.target.onclick=()=>showVocab(w);}});},{rootMargin:"200px"});
+$$("#vocabGrid .card").forEach(c=>io.observe(c));
+function closePop(){$("#pop").style.display="none";}
+function exampleOf(w){if(U.examples[w])return U.examples[w];
+ const s=U.lesson.find(s=>s[0].split(/\s+/).some(t=>t.replace(/[，。！？、：；「」『』…]/g,"")===w))||U.lesson.find(s=>s[0].includes(w));
+ return s||["我 "+w+"。","我"+w+"。"];}
+async function showVocab(w,src){$("#popbadge").textContent="第10冊第"+U.n+"單元";
+ $("#popword").textContent=w;const ex=exampleOf(w);
+ $("#popExG").textContent=ex[0];$("#popExZ").textContent=ex[1];
+ $("#popbody").innerHTML=src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">載入中…</div>';
+ $("#pop").style.display="grid";
+ if(!src){try{src=await vocabImg(w);}catch(_ ){src=null;}
+  $("#popbody").innerHTML=src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">尚無圖片</div>';}}
+/* patterns + slots */
+$("#patterns").innerHTML=U.patterns.map(p=>"<h3>句型："+p[0]+"</h3>"+p[1].map(e=>'<div class="qa"><div style="font-weight:700;color:var(--dark)">'+e[0]+'</div><div>'+e[1]+'</div></div>').join("")).join("");
+let slotImgs={};
+async function loadSlotImgs(){try{const r=await fetch(FB+"/book10unit"+U.n+"Images.json");slotImgs=(await r.json())||{};
+ if(slotImgs["dialogue-practice"]&&!slotImgs["dialogue-1"])slotImgs["dialogue-1"]=slotImgs["dialogue-practice"];
+ renderSlot(curSlot);}catch(_ ){}}
+let curSlot=0;const slotKeys=["dialogue-1","dialogue-2","story"];
+$("#slotBtns").innerHTML=U.slots.map((s,i)=>'<button onclick="renderSlot('+i+')">'+s[0]+'</button>').join("");
+function renderSlot(i){curSlot=i;$$("#slotBtns button").forEach((b,j)=>b.classList.toggle("sel",j===i));
+ const s=U.slots[i],img=slotImgs[slotKeys[i]];
+ $("#slotBox").innerHTML="<h3>"+s[0]+"</h3><p>"+s[1]+"</p>"+
+  (img?'<img class="slotimg" src="'+img+'" alt="'+s[0]+'" onclick="lightbox(this.src,\''+s[0]+'\')">'
+      :'<div class="empty">尚未上傳'+s[0]+'圖片（圖片存在雲端，在 Muse 版上傳後這裡會顯示）<br><label>或在本機選圖預覽：<input type="file" accept="image/*" onchange="localImg(this)"></label></div>')+
+  s[2].map((q,j)=>'<div class="qa"><div>'+q[0]+'</div><button onclick="this.nextElementSibling.style.display=\'block\'">看答案</button><div class="a">'+q[1]+'</div></div>').join("");}
+function localImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{slotImgs[slotKeys[curSlot]]=r.result;renderSlot(curSlot);};r.readAsDataURL(f);}
+renderSlot(0);loadSlotImgs();
+/* word order: 20 questions from lesson + extra */
+const QUESTIONS=[...U.lesson.map(s=>[s[0].replace(/[，。：「」]/g,""),s[1]]),...U.extra].slice(0,20)
+ .map(q=>({toks:q[0].split(/\s+/).filter(Boolean),zh:q[1]}));
+let qi=0,placed=[],done={};
+function shuffled(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+let pool=[];
+function renderQ(){const q=QUESTIONS[qi];placed=[];pool=shuffled(q.toks.map((t,i)=>({t,i})));
+ $("#qTitle").textContent="第 "+(qi+1)+" / "+QUESTIONS.length+" 題";
+ $("#qZh").textContent=q.zh;$("#orderMsg").textContent="";
+ $("#score").textContent="得分 "+Object.values(done).filter(Boolean).length+" / "+QUESTIONS.length;
+ drawToks();}
+function drawToks(){const q=QUESTIONS[qi];
+ $("#ansBox").innerHTML=placed.map((p,k)=>'<button class="tok" onclick="unplace('+k+')">'+p.t+'</button>').join("")||'<span class="small">點下方詞彙卡排進來</span>';
+ $("#tokBox").innerHTML=pool.map((p,k)=>placed.includes(p)?"":'<button class="tok" onclick="place('+k+')">'+p.t+'</button>').join("");}
+function place(k){placed.push(pool[k]);drawToks();}
+function unplace(k){placed.splice(k,1);drawToks();}
+function checkOrder(){const q=QUESTIONS[qi];
+ if(placed.length<q.toks.length){$("#orderMsg").textContent="還沒排完喔";return;}
+ const ok=placed.every((p,i)=>p.t===q.toks[i]);
+ const right=placed.filter((p,i)=>p.t===q.toks[i]).length;
+ done[qi]=ok;$("#score").textContent="得分 "+Object.values(done).filter(Boolean).length+" / "+QUESTIONS.length;
+ if(ok){$("#orderMsg").textContent="答對了！🎉";confetti();}
+ else $("#orderMsg").textContent="有 "+right+" 張卡位置正確，再試試看。";}
+function resetOrder(){placed=[];drawToks();$("#orderMsg").textContent="";}
+function showAns(){$("#orderMsg").textContent="答案："+QUESTIONS[qi].toks.join(" ");}
+function moveQ(d){qi=(qi+d+QUESTIONS.length)%QUESTIONS.length;renderQ();}
+renderQ();
+/* task card */
+const LS="book10u"+U.n+"-task";
+let sel=U.cats.map(()=>0),edited={},custom=null,editing=false;
+try{const s=JSON.parse(localStorage.getItem(LS)||"null");
+ if(s){sel=s.sel||sel;edited=s.edited||{};custom=s.custom||null;}}catch(_ ){}
+function fill(t){return t.replace(/\{(\d+)\}/g,(_,i)=>U.cats[+i][1][sel[+i]]);}
+function scriptLines(){return U.script.map((l,i)=>edited[i]||{role:l[0],g:fill(l[1]),z:fill(l[2])});}
+function save(){localStorage.setItem(LS,JSON.stringify({sel,edited,custom}));
+ $("#saveMsg").textContent="已保存（本機）";}
+function renderCats(){$("#cats").innerHTML=U.cats.map((c,i)=>'<div class="cat"><b>'+c[0]+'：</b>'+
+ c[1].map((o,j)=>'<button class="'+(sel[i]===j?"sel":"")+'" onclick="pick('+i+','+j+')">'+o+'</button>').join("")+"</div>").join("");}
+function renderScript(){const lines=custom||scriptLines();$("#lineCount").textContent=lines.length;
+ $("#scriptBox").innerHTML=lines.map((l,i)=>'<div class="line"><span class="role">'+l.role+'</span><div style="flex:1">'+
+  (editing?'<input value="'+l.g.replace(/"/g,"&quot;")+'" onchange="editLine('+i+',\'g\',this.value)"><input value="'+l.z.replace(/"/g,"&quot;")+'" onchange="editLine('+i+',\'z\',this.value)">'
+          :'<div class="g">'+l.g+(edited[i]?' <span class="small">（已修改）</span>':"")+'</div><div class="z">'+l.z+'</div>')+"</div></div>").join("");}
+function pick(i,j){sel[i]=j;custom=null;renderCats();renderScript();save();}
+function randomCats(){sel=U.cats.map(c=>Math.floor(Math.random()*c[1].length));custom=null;renderCats();renderScript();save();}
+function resetScript(){edited={};custom=null;renderScript();save();}
+function toggleEdit(){editing=!editing;$("#editBtn").textContent=editing?"完成編輯":"編輯劇本";renderScript();}
+function editLine(i,k,v){const lines=custom||scriptLines();lines[i][k]=v;
+ if(custom)custom=lines;else edited[i]=lines[i];save();}
+renderCats();renderScript();
+</script></body></html>
