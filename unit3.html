@@ -98,6 +98,13 @@ span.tok{cursor:pointer;border-radius:7px;padding:1px 3px}span.tok:hover,span.to
 #pop .ex .lab{font-size:15px;font-weight:800;color:var(--ac)}
 #pop .ex .g{font-size:24px;font-weight:700;color:var(--dark);margin-top:4px;line-height:1.45}
 #pop .ex .z{font-size:19px;color:#555;margin-top:4px;line-height:1.5}
+#pop .exhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#pop .exhead .lab{margin-right:auto}
+#pop .exhead button{height:36px;padding:0 14px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin:0}
+#pop .exedit{margin-top:10px}
+#pop .exedit label{display:block;font-weight:800;color:var(--dark);margin:8px 0 4px;font-size:14px}
+#pop .exedit input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--c2);background:#fff;color:var(--dark)}
+#pop .exmsg{margin-top:8px}
 #pop .x{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;margin:0;border-radius:50%;font-size:22px;line-height:1}.score{font-weight:800;color:var(--dark);font-size:18px}.ordmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}.ordmeta .score,#qTitle{background:var(--c1);border:1.5px solid var(--c2);border-radius:999px;padding:5px 16px;font-weight:800;color:var(--dark);font-size:18px;margin:0;line-height:1.4;white-space:nowrap}#order .task-btns{margin-left:0}
 @media (max-width:640px){
 main{padding:10px 10px 48px}
@@ -147,7 +154,7 @@ header{padding:0;text-align:left}
 .hero-meta span:nth-child(4){background:var(--lavsoft);border-color:var(--lav)}
 .badge{background:var(--lavsoft);border:1px solid var(--line);color:var(--accent);font-size:13px;letter-spacing:.1em;padding:4px 14px}
 nav{background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:18px;padding:8px max(16px,calc((100% - 880px)/2));gap:6px;flex-wrap:wrap;overflow-x:visible}
-nav a{color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1px solid var(--line);background:var(--surface);min-height:36px;display:inline-flex;align-items:center}
+nav a{color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1px solid var(--line);background:var(--surface);min-height:36px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 nav a:hover{background:var(--lavsoft)}
 nav a.home{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 nav a.home:hover{background:var(--accent);filter:brightness(1.06)}
@@ -318,7 +325,8 @@ body.mission nav.pill {
   display: flex; gap: 4px; padding: 5px; overflow-x: auto;
 }
 body.mission nav.pill a {
-  flex: 1; text-align: center; white-space: nowrap; text-decoration: none;
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  text-align: center; white-space: nowrap; text-decoration: none;
   color: var(--text); font-weight: 700; font-size: clamp(12px, 3.4vw, 14px);
   padding: 9px 4px; border-radius: 999px;
 }
@@ -610,7 +618,7 @@ section{margin:30px 0 0}
 <button class="x" onclick="closePop()" aria-label="關閉">✕</button>
 <div class="badge2" id="popbadge"></div><div class="word" id="popword"></div>
 <div id="popbody"><div class="noimg">載入中…</div></div>
-<div class="ex"><div class="lab">例句</div><div class="g" id="popExG"></div><div class="z" id="popExZ"></div></div>
+<div class="ex"><div class="exhead"><div class="lab">例句<span class="small" id="popExMark"></span></div><button id="popExEditBtn" onclick="toggleExampleEdit()">編輯例句</button><button onclick="resetExample()">還原預設</button></div><div class="g" id="popExG"></div><div class="z" id="popExZ"></div><div class="exedit" id="popExEdit" style="display:none"></div><p class="small exmsg" id="popExMsg"></p></div>
 </div></div>
 <script>
 const U={"n": 3, "title": "準備慶生會", "video": "13O8VumKb1eEQQC9a_PA-ez73cgNqyCtw", "start": 258, "times": [266.1, 274.1, 281.0, 287.8, 295.1, 300.3, 303.6, 310.4, 317.1, 322.8], "lesson": [["星期天 早上 我們 慶生會 開始 準備，", "星期天早上我們開始準備慶生會，"], ["玉米濃湯 媽媽 煮 要，", "媽媽要煮玉米濃湯，"], ["漢堡 披薩 這兩個 爸爸 準備 會。", "爸爸會準備漢堡和披薩。"], ["客廳 布置 我 哥哥 我們兩個 幫忙，", "哥哥和我幫忙布置客廳，"], ["氣球 二十 我 準備 有。", "我準備了二十個氣球。"], ["晚上 朋友 來，", "晚上朋友來，"], ["大家 聊天 蛋糕 吃++ 一起 可以。", "大家可以一起聊天、吃蛋糕。"], ["妹妹 爸爸 媽媽 腳踏車 (爸爸、媽媽)送(妹妹) 想，", "爸爸和媽媽想要送妹妹腳踏車，"], ["妹妹 我 玩具 (我)送(妹妹) 要，", "我要送她玩具，"], ["再 祝福(她)：「生日 快樂，每天 開心！」", "並且祝福她：「生日快樂，天天開心！」"]], "vocab": ["慶生會", "玉米濃湯", "客廳", "布置", "氣球", "送(他)", "玩具", "祝福", "祝", "鳳梨雞湯", "湯圓", "帽子", "戴帽子", "星期一", "星期三", "卡片", "花", "禮物"], "patterns": [["人＋某物＋煮＋準備", [["我們 鳳梨雞湯 煮 準備。", "我們準備煮鳳梨雞湯。"], ["媽媽 湯圓 煮 準備。", "媽媽準備煮湯圓。"]]], ["接受禮物者＋贈送禮物者＋物品＋(贈送禮物者)送(接受禮物者)", [["妹妹 哥哥 帽子 (哥哥)送(妹妹)。", "哥哥送妹妹帽子。"], ["朋友 我 卡片 (我)送(朋友)。", "我送朋友卡片。"]]]], "slots": [["對話練習一", "哥哥星期日早上打棒球，星期一下午跑步，星期三晚上跳繩。", [["問：星期日 早上 哥哥 做 什麼？／哥哥星期日早上要做什麼？", "答：星期日 早上 他 打棒球。／他星期日早上要打棒球。"], ["星期一 下午 哥哥 做 什麼？／哥哥星期一下午要做什麼？", "星期一 下午 他 跑步。／他星期一下午要跑步。"], ["星期三 晚上 哥哥 做 什麼？／哥哥星期三晚上要做什麼？", "星期三 晚上 他 跳繩。／他星期三晚上要跳繩。"]]], ["對話練習二", "媽媽過生日，哥哥送媽媽卡片，姊姊送媽媽蛋糕，爸爸送媽媽花。", [["問：媽媽 哥哥 (哥哥)送(媽媽) 禮物 什麼？／哥哥送媽媽什麼禮物？", "答：她 哥哥 卡片 (哥哥)送(她)。／哥哥送她卡片。"], ["媽媽 姊姊 (姊姊)送(媽媽) 禮物 什麼？／姊姊送媽媽什麼禮物？", "她 姊姊 蛋糕 (姊姊)送(她)。／姊姊送她蛋糕。"], ["媽媽 爸爸 (爸爸)送(媽媽) 禮物 什麼？／爸爸送媽媽什麼禮物？", "她 爸爸 花 (爸爸)送(她)。／爸爸送她花。"]]], ["看圖說故事", "今天是妹妹八歲生日，她邀請三位朋友來慶生。早上家人準備慶生會，爸爸做蛋糕，媽媽煮牛肉麵，哥哥送妹妹卡片。", [["誰 做 蛋糕？誰 煮 牛肉麵？", "爸爸 蛋糕 做，媽媽 牛肉麵 煮。"], ["哥哥 送 妹妹 什麼？", "妹妹 哥哥 卡片 (哥哥)送(妹妹)。"]]]], "task_title": "慶生會準備", "cats": [["誰生日", ["妹妹", "哥哥", "姊姊", "媽媽", "奶奶"]], ["食物", ["玉米濃湯", "鳳梨雞湯", "湯圓", "漢堡", "披薩"]], ["誰煮", ["媽媽", "爸爸", "哥哥", "我", "奶奶"]], ["布置", ["粉紅氣球", "藍色氣球", "黃色氣球", "彩色氣球"]], ["氣球數量", ["十個", "二十個", "三十個"]], ["禮物", ["腳踏車", "玩具", "卡片", "花", "帽子", "書包"]], ["送禮物的人", ["爸爸媽媽", "我", "哥哥", "姊姊", "朋友"]], ["活動", ["聊天吃蛋糕", "唱生日快樂歌", "拍照", "玩遊戲"]], ["祝福", ["生日快樂每天開心", "身體健康", "天天快樂", "學業進步"]]], "script": [["我", "星期天 早上 我們 {0} 慶生會 開始 準備。", "星期天早上我們開始準備{0}的慶生會。"], ["家人", "{1}，{2} 準備。", "{1}，{2}準備。"], ["我", "客廳 布置 我 幫忙，{3} {4} 準備 有。", "我幫忙布置客廳，準備了{4}{3}。"], ["家人", "晚上 朋友 來，大家 {7} 一起 可以。", "晚上朋友來，大家可以一起{7}。"], ["我", "{0} {6} {5} (他)送({0}) 想。", "{6}想送{0}{5}。"], ["家人", "禮物 準備 好 了嗎？", "禮物準備好了嗎？"], ["我", "準備 好 了。蛋糕 也 有。", "準備好了，蛋糕也有。"], ["家人", "我們 祝福({0}) 一起。", "我們一起祝福{0}。"], ["我", "好，大家 一起 唱，祝(你) {8}！", "好，大家一起唱，祝你{8}！"], ["家人", "慶生會 開始！大家 開心！", "慶生會開始！大家開心！"]], "extra": [["我們 鳳梨雞湯 煮 準備", "我們準備煮鳳梨雞湯"], ["媽媽 湯圓 煮 準備", "媽媽準備煮湯圓"], ["妹妹 哥哥 帽子 送(妹妹)", "哥哥送妹妹帽子"], ["朋友 我 卡片 送(朋友)", "我送朋友卡片"], ["氣球 二十 我 準備 有", "我準備二十個氣球"], ["大家 聊天 蛋糕 吃 一起", "大家一起聊天吃蛋糕"], ["星期一 下午 他 跑步", "他星期一下午跑步"], ["媽媽 哥哥 卡片 送(她)", "哥哥送媽媽卡片"], ["客廳 布置 我們兩個 幫忙", "我們兩個幫忙布置客廳"], ["生日 快樂 每天 開心", "生日快樂天天開心"]], "rules": [{"t": "allow", "i": 0, "iv": ["妹妹", "哥哥", "姊姊"], "j": 5, "jv": ["腳踏車", "玩具", "卡片", "花", "帽子", "書包"]}, {"t": "allow", "i": 0, "iv": ["媽媽", "奶奶"], "j": 5, "jv": ["卡片", "花", "帽子"]}, {"t": "allow", "i": 0, "iv": ["妹妹", "哥哥", "姊姊"], "j": 8, "jv": ["生日快樂每天開心", "天天快樂", "學業進步", "身體健康"]}, {"t": "allow", "i": 0, "iv": ["媽媽", "奶奶"], "j": 8, "jv": ["生日快樂每天開心", "天天快樂", "身體健康"]}, {"t": "neq", "c": [0, 6]}, {"t": "neq", "c": [0, 2]}, {"t": "allow", "i": 0, "iv": ["媽媽"], "j": 6, "jv": ["我", "哥哥", "姊姊", "朋友"]}, {"t": "allow", "i": 0, "iv": ["媽媽"], "j": 2, "jv": ["爸爸", "哥哥", "我", "奶奶"]}, {"t": "allow", "i": 0, "iv": ["奶奶"], "j": 2, "jv": ["媽媽", "爸爸", "哥哥", "我"]}, {"t": "allow", "i": 6, "iv": ["朋友"], "j": 5, "jv": ["卡片", "花", "玩具", "帽子"]}], "examples": {"慶生會": ["星期天 早上 我們 慶生會 開始 準備，", "星期天早上我們開始準備慶生會，"], "玉米濃湯": ["玉米濃湯 媽媽 煮 要，", "媽媽要煮玉米濃湯，"], "客廳": ["客廳 布置 我 哥哥 我們兩個 幫忙，", "哥哥和我幫忙布置客廳，"], "布置": ["客廳 布置 我 哥哥 我們兩個 幫忙，", "哥哥和我幫忙布置客廳，"], "氣球": ["氣球 二十 我 準備 有。", "我準備了二十個氣球。"], "送(他)": ["這 送(他)。", "這是送(他)。"], "玩具": ["妹妹 我 玩具 (我)送(妹妹) 要，", "我要送她玩具，"], "祝福": ["再 祝福(她)：「生日 快樂，每天 開心！」", "並且祝福她：「生日快樂，天天開心！」"], "祝": ["再 祝福(她)：「生日 快樂，每天 開心！」", "並且祝福她：「生日快樂，天天開心！」"], "鳳梨雞湯": ["我們 鳳梨雞湯 煮 準備。", "我們準備煮鳳梨雞湯。"], "湯圓": ["媽媽 湯圓 煮 準備。", "媽媽準備煮湯圓。"], "帽子": ["妹妹 哥哥 帽子 (哥哥)送(妹妹)。", "哥哥送妹妹帽子。"], "戴帽子": ["這 戴帽子。", "這是戴帽子。"], "星期一": ["星期一 下午 他 跑步", "他星期一下午跑步"], "星期三": ["星期三 晚上 哥哥 做 什麼？", "哥哥星期三晚上要做什麼？"], "卡片": ["朋友 我 卡片 (我)送(朋友)。", "我送朋友卡片。"], "花": ["她 爸爸 花 (爸爸)送(她)。", "爸爸送她花。"], "禮物": ["媽媽 哥哥 (哥哥)送(媽媽) 禮物 什麼？", "哥哥送媽媽什麼禮物？"]}};
@@ -725,9 +733,63 @@ function resetVocab(){vocabList=[...U.vocab];editVocab=[...U.vocab];
  renderVocab();if(vocabEditing)renderVocabEdit("已還原預設詞彙");}
 renderVocab();
 function closePop(){$("#pop").style.display="none";}
-function exampleOf(w){if(U.examples[w])return U.examples[w];
+function defaultExampleOf(w){if(U.examples[w])return U.examples[w];
  const s=U.lesson.find(s=>s[0].split(/\s+/).some(t=>t.replace(/[，。！？、：；「」『』…]/g,"")===w))||U.lesson.find(s=>s[0].includes(w));
  return s||["我 "+w+"。","我"+w+"。"];}
+/* 例句可編輯：每單元一個雲端物件 book10unitNExamples，逐詞 g/z/ts；
+   還原預設寫 tombstone，避免其他裝置舊本機資料把已還原例句推回來。
+   保存前先讀雲端逐詞合併（ts 較新者勝），兩位老師改不同詞不會互蓋。 */
+const EX_CLOUD="/book10unit"+U.n+"Examples.json";
+const EX_LS="book10u"+U.n+"-examples";
+let exEdited={},exEditing=false,exMsg="";
+try{exEdited=JSON.parse(localStorage.getItem(EX_LS)||"{}")||{};}catch(_ ){exEdited={};}
+function exValid(e){return e&&typeof e.g==="string"&&e.g.trim()&&!e.deleted;}
+function exampleOf(w){const e=exEdited[w];return exValid(e)?[e.g,e.z||""]:defaultExampleOf(w);}
+function exIsEdited(w){const e=exEdited[w];if(!exValid(e))return false;const d=defaultExampleOf(w);return e.g!==d[0]||(e.z||"")!==d[1];}
+function persistExamples(){try{localStorage.setItem(EX_LS,JSON.stringify(exEdited));}catch(_ ){}}
+function mergeExamples(cloud){let localNewer=false;const out={};
+ const keys=new Set([...Object.keys(cloud||{}),...Object.keys(exEdited||{})]);
+ keys.forEach(w=>{const c=(cloud||{})[w],l=(exEdited||{})[w];
+  if(l&&(!c||(l.ts||0)>(c.ts||0))){out[w]=l;localNewer=true;}
+  else if(c)out[w]=c;});
+ return {merged:out,localNewer};}
+async function syncExamples(msg){try{const r=await fetch(FB+EX_CLOUD);if(!r.ok)throw new Error(r.status);
+  const cloud=(await r.json())||{};const m=mergeExamples(cloud);
+  exEdited=m.merged;persistExamples();
+  if(m.localNewer)await fbPut(EX_CLOUD,exEdited);
+  exMsg=msg||"已保存（雲端）✓ 其他裝置重新整理就會看到";
+ }catch(e){exMsg="已保存（本機，雲端失敗，連上網路後再改一次就會同步）";}
+ if(popWord)renderExample(popWord);}
+async function loadExamplesCloud(){try{const r=await fetch(FB+EX_CLOUD);if(!r.ok)return;
+  const cloud=(await r.json())||{};const m=mergeExamples(cloud);
+  exEdited=m.merged;persistExamples();
+  if(m.localNewer){try{await fbPut(EX_CLOUD,exEdited);}catch(_ ){}}
+  if(popWord)renderExample(popWord);
+ }catch(_ ){}}
+function renderExample(w){const ex=exampleOf(w);
+ $("#popExG").textContent=ex[0];$("#popExZ").textContent=ex[1];
+ $("#popExMark").textContent=exIsEdited(w)?"（已修改）":"";
+ $("#popExMsg").textContent=exMsg;
+ const btn=$("#popExEditBtn");if(btn)btn.textContent=exEditing?"完成編輯":"編輯例句";
+ const box=$("#popExEdit");box.style.display=exEditing?"block":"none";
+ if(exEditing)box.innerHTML='<label>手語語序例句</label><input type="text" id="popExGIn" value="'+vEsc(ex[0])+'">'
+  +'<label>中文翻譯（可留空）</label><input type="text" id="popExZIn" value="'+vEsc(ex[1])+'">'
+  +'<div style="margin-top:10px"><button class="primary" onclick="saveExample()">儲存例句</button>'
+  +'<button onclick="resetExample()">還原預設</button></div>';}
+function toggleExampleEdit(){exEditing=!exEditing;exMsg="";if(popWord)renderExample(popWord);}
+async function saveExample(){if(!popWord)return;const w=popWord;
+ const g=$("#popExGIn").value.trim(),z=$("#popExZIn").value.trim();
+ if(!g){exMsg="手語語序例句不能空白喔";renderExample(w);return;}
+ const d=defaultExampleOf(w);
+ const ts=Math.max(Date.now(),((exEdited[w]||{}).ts||0)+1);
+ exEdited[w]=(g===d[0]&&z===d[1])?{deleted:true,ts:ts}:{g:g,z:z,ts:ts};
+ persistExamples();exMsg="保存到雲端中…";renderExample(w);
+ await syncExamples("已保存（雲端）✓ 其他裝置重新整理就會看到");}
+async function resetExample(){if(!popWord)return;const w=popWord;
+ exEdited[w]={deleted:true,ts:Math.max(Date.now(),((exEdited[w]||{}).ts||0)+1)};persistExamples();
+ exMsg="保存到雲端中…";renderExample(w);
+ await syncExamples("已還原預設例句（雲端）✓");}
+loadExamplesCloud();
 let popWord="";
 function popTools(w){popWord=w;return '<div class="imgtools"><label class="imgbtn">更換圖片<input type="file" accept="image/*" hidden onchange="uploadVocabImg(this)"></label><span class="small" id="popImgMsg"></span></div>';}
 async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!popWord)return;
@@ -743,8 +805,7 @@ async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!pop
   renderVocab();
  }catch(e){const m2=$("#popImgMsg");if(m2)m2.textContent="失敗："+e.message+"，請再試一次";}}
 async function showVocab(w,src){$("#popbadge").textContent="第10冊第"+U.n+"單元";
- $("#popword").textContent=w;const ex=exampleOf(w);
- $("#popExG").textContent=ex[0];$("#popExZ").textContent=ex[1];
+ $("#popword").textContent=w;popWord=w;exEditing=false;exMsg="";renderExample(w);
  $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">載入中…</div>')+popTools(w);
  $("#pop").style.display="grid";
  if(!src){try{src=await vocabImg(w);}catch(_ ){src=null;}
