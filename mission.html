@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <title>第10冊綜合任務卡｜陪妹妹過一個生日</title><style>:root{--title:28px;--c1:#fdf0f4;--c2:#e9dcf3;--ac:#7d5f96;--dark:#55465f;--muted:#776b7f;--sub:#63556c;--cf1:#d9c8ec;--cf2:#f6c9da;--cf3:#f7e8b8;--cf4:#efb9cb;--cf5:#ffffff;--accent:#7d5f96;--ink:#55465f;--dim:#7a6584;--line:#e4d7ee;--surface:#fffafd;--lav:#b79ac9;--lavsoft:#f1eaf7;--pink:#e7b7c9;--pinksoft:#fdf0f4;--mint:#e8d48f;--mintsoft:#fffbe8;--butter:#f2c9d8;--buttersoft:#fdeef5;--shadow:0 6px 24px rgba(125,95,150,.16);--bodybg:linear-gradient(160deg,#fdf0f4,#f3eaf8 48%,#fffbe8)}
-*{box-sizing:border-box}.room-badge{display:inline-block;margin-left:8px;padding:3px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;vertical-align:middle}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,var(--c1),#fff 55%,var(--c2));color:#333;min-height:100vh}
+*{box-sizing:border-box}.room-badge{display:inline-block;max-width:min(78vw,420px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:8px;padding:3px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;vertical-align:middle}body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(160deg,var(--c1),#fff 55%,var(--c2));color:#333;min-height:100vh}
 header{padding:18px 16px 10px;text-align:center}.hero{max-width:980px;margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.10);border:3px solid #fff}.hero img{display:block;width:100%;height:auto}h1{margin:6px 0;color:var(--dark);font-size:clamp(24px,5vw,38px)}
 .badge{display:inline-block;background:#fff;border:2px solid var(--ac);color:var(--dark);border-radius:999px;padding:2px 14px;font-weight:700}
 nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-bottom:2px solid var(--c2)}
@@ -622,7 +622,7 @@ const ROOM=(()=>{try{const r=new URLSearchParams(location.search).get("room")||"
 const ROOM_SUFFIX=ROOM?"_room"+ROOM:"";
 const ROOM_QS=ROOM?"?room="+encodeURIComponent(ROOM):"";
 function preserveRoomLinks(){if(!ROOM)return;document.querySelectorAll("a[href]:not([data-room-pick])").forEach(a=>{const h=a.getAttribute("href");if(/^(index|unit[1-5]|mission)\.html$/.test(h))a.setAttribute("href",h+ROOM_QS);});}
-function showRoomBadge(){if(!ROOM||document.querySelector("[data-room-pick]"))return;const b=document.createElement("span");b.className="room-badge";b.textContent="教室 "+ROOM+"（本教室獨立保存）";const host=document.querySelector(".hero-tag,.book-tag,.kicker");if(host&&host.parentNode)host.parentNode.insertBefore(b,host.nextSibling);else if(document.body)document.body.insertBefore(b,document.body.firstChild);}
+function showRoomBadge(){if(!ROOM||document.querySelector("[data-room-pick]"))return;const b=document.createElement("span");b.className="room-badge";b.id="roomBadge";const t=roomLabel(ROOM)+"（本教室獨立保存）";b.textContent=t;b.title=t;const host=document.querySelector(".hero-tag,.book-tag,.kicker");if(host&&host.parentNode)host.parentNode.insertBefore(b,host.nextSibling);else if(document.body)document.body.insertBefore(b,document.body.firstChild);}
 /* 教室版第一次開啟：該教室雲端為空、共用版有編輯時，自動複製共用版當起點並寫入教室鍵；
    之後各教室獨立保存。還原預設寫的是 tombstone/預設 payload（非空），不會被誤判為空而複製回來。
    同一鍵的並發讀取共用同一個 promise，避免複製的 PUT 蓋掉老師剛存的內容。 */
@@ -640,8 +640,95 @@ async function roomCloudData(url){
   return sd;})();
  _roomInFlight[url]=p;
  try{return await p;}finally{if(_roomInFlight[url]===p)delete _roomInFlight[url];}}
+/* 教室清單＋老師代稱：與東西方節日教材共用同一份（不分教室、不分冊），存共用雲端鍵
+   festivalRoomNames（{names:{房號:代稱},rooms:[房號…],ts}，不加 _roomN 後綴），
+   本機 localStorage 同鍵備份。在任一教材新增教室或改代稱，其他教材重新整理都看得到。
+   舊資料沒有 rooms 時預設教室1～4，向後相容。老師可自己按「＋增加教室」加新教室，
+   不必找人改程式；只加不刪，避免誤刪別人的教室。 */
+const ROOM_FB="https://tsl-learning-5681f-default-rtdb.asia-southeast1.firebasedatabase.app";
+const LS_ROOM_NAMES="festivalRoomNames";
+let editingRoomNames=false;
+function sanitizeRooms(list,names){const set=new Set(["1","2","3","4"]);
+ (Array.isArray(list)?list:[]).concat(Object.keys(names||{})).forEach(r=>{
+  r=String(r);if(/^[1-9][0-9]{0,2}$/.test(r))set.add(r);});
+ if(/^[1-9][0-9]{0,2}$/.test(ROOM))set.add(ROOM);
+ return[...set].sort((a,b)=>Number(a)-Number(b)).slice(0,50);}
+let roomNames=(()=>{try{const d=JSON.parse(localStorage.getItem(LS_ROOM_NAMES)||"{}");
+ const names=(d&&typeof d.names==="object"&&d.names)||{};
+ return{names,rooms:sanitizeRooms(d&&d.rooms,names),ts:(d&&d.ts)||0};}
+ catch(_){return{names:{},rooms:sanitizeRooms([],{}),ts:0};}})();
+const roomList=()=>roomNames.rooms||sanitizeRooms([],roomNames.names);
+function roomLabel(r){if(!r)return"共用版";
+ const n=String((roomNames.names||{})[r]||"").trim();return n||("教室 "+r);}
+function setRoomSaveNote(s){const e=document.getElementById("roomSaveNote");if(e)e.textContent=s;}
+function updateRoomNameDisplay(){
+ document.querySelectorAll("[data-room-pick]").forEach(a=>{const r=a.getAttribute("data-room-pick"),t=roomLabel(r);
+  a.title=t;const s=a.querySelector(".rp-name");if(s)s.textContent=t;});
+ const b=document.getElementById("roomBadge");
+ if(b&&ROOM){const t=roomLabel(ROOM)+"（本教室獨立保存）";b.textContent=t;b.title=t;}}
+let roomNamesTimer=null;
+function persistRoomNames(){roomNames.rooms=roomList();roomNames.ts=Date.now();
+ try{localStorage.setItem(LS_ROOM_NAMES,JSON.stringify(roomNames));}catch(_){}
+ updateRoomNameDisplay();setRoomSaveNote("教室清單保存中…");
+ clearTimeout(roomNamesTimer);
+ roomNamesTimer=setTimeout(()=>{fetch(ROOM_FB+"/festivalRoomNames.json",{method:"PUT",
+  headers:{"Content-Type":"application/json"},body:JSON.stringify(roomNames)})
+  .then(()=>setRoomSaveNote("教室清單已保存（雲端）"))
+  .catch(()=>setRoomSaveNote("教室清單已保存（本機），雲端稍後再試"));},600);}
+function editRoomName(r,val){roomNames.names=roomNames.names||{};val=String(val).slice(0,20);
+ if(val.trim())roomNames.names[r]=val;else delete roomNames.names[r];
+ persistRoomNames();}
+/* 入口教室選擇器：依共用清單動態產生（共用版＋全部教室），目前教室高亮；
+   連結帶 data-room-pick，preserveRoomLinks 不會再把 room 參數加到這些連結上。 */
+function renderRoomPick(){const nav=document.getElementById("roomPick");if(!nav)return;
+ nav.textContent="";
+ const lab=document.createElement("span");lab.className="rp-label";lab.textContent="選擇教室";nav.appendChild(lab);
+ ["",...roomList()].forEach(r=>{const a=document.createElement("a");
+  a.setAttribute("data-room-pick",r);a.href="index.html"+(r?"?room="+encodeURIComponent(r):"");
+  const t=roomLabel(r);a.title=t;
+  const s=document.createElement("span");s.className="rp-name";s.textContent=t;a.appendChild(s);
+  if(ROOM===r){a.className="on";a.setAttribute("aria-current","true");}
+  nav.appendChild(a);});}
+function renderRoomNameBox(){const box=document.getElementById("roomNameBox"),
+ grid=document.getElementById("roomNameGrid"),btn=document.getElementById("roomNameToggle");
+ if(btn)btn.textContent=editingRoomNames?"完成編輯":"✏️ 編輯教室名稱";
+ if(!box||!grid)return;box.hidden=!editingRoomNames;if(!editingRoomNames)return;
+ grid.textContent="";
+ roomList().forEach(r=>{const lab=document.createElement("label");lab.textContent="教室 "+r;
+  const inp=document.createElement("input");inp.setAttribute("data-room-name",r);
+  inp.value=(roomNames.names||{})[r]||"";inp.placeholder="教室 "+r;inp.maxLength=20;
+  inp.addEventListener("input",()=>editRoomName(r,inp.value));
+  lab.appendChild(inp);grid.appendChild(lab);});}
+function toggleRoomNameEdit(){editingRoomNames=!editingRoomNames;renderRoomNameBox();}
+/* 自己增加教室：編號接續現有最大號（5、6…，上限50間），存共用雲端，所有教材都看得到；
+   加完直接打開名稱編輯並聚焦新教室輸入框，讓老師馬上取自己的代稱。
+   新教室第一次開啟時，既有的 roomCloudData 邏輯會自動複製共用版當起點。 */
+function addRoom(){const rooms=roomList();
+ if(rooms.length>=50){setRoomSaveNote("教室已達上限（50 間）");return;}
+ const next=String(Math.max(...rooms.map(Number))+1);
+ roomNames.rooms=[...rooms,next];editingRoomNames=true;
+ persistRoomNames();renderRoomPick();renderRoomNameBox();
+ setRoomSaveNote("已增加"+roomLabel(next)+"，可以幫它取老師代稱，再點上方按鈕進入");
+ const inp=document.querySelector('[data-room-name="'+next+'"]');
+ if(inp){inp.scrollIntoView({block:"center"});inp.focus();}}
+async function loadRoomNames(){try{const res=await fetch(ROOM_FB+"/festivalRoomNames.json");
+ if(!res.ok)return;const d=await res.json();
+ if(!d||typeof d!=="object")return;
+ const cloudNames=(typeof d.names==="object"&&d.names)||{};
+ /* 教室清單取本機與雲端的聯集：別位老師剛加的教室不會被較新的名稱編輯蓋掉。 */
+ const merged=sanitizeRooms([...(roomNames.rooms||[]),...(Array.isArray(d.rooms)?d.rooms:[])],
+  {...roomNames.names,...cloudNames});
+ const namesNewer=(d.ts||0)>(roomNames.ts||0);
+ const roomsChanged=merged.join(",")!==roomList().join(",");
+ if(!namesNewer&&!roomsChanged)return;
+ roomNames={names:namesNewer?cloudNames:roomNames.names,rooms:merged,
+  ts:Math.max(d.ts||0,roomNames.ts||0)};
+ try{localStorage.setItem(LS_ROOM_NAMES,JSON.stringify(roomNames));}catch(_){}
+ renderRoomPick();
+ if(editingRoomNames)updateRoomNameDisplay();else{renderRoomNameBox();updateRoomNameDisplay();}
+ }catch(_){}}
 function markRoomPick(){document.querySelectorAll("[data-room-pick]").forEach(a=>{const on=a.getAttribute("data-room-pick")===ROOM;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");});}
-document.addEventListener("DOMContentLoaded",()=>{preserveRoomLinks();showRoomBadge();markRoomPick();});
+document.addEventListener("DOMContentLoaded",()=>{preserveRoomLinks();showRoomBadge();renderRoomPick();renderRoomNameBox();markRoomPick();updateRoomNameDisplay();loadRoomNames();});
 
 const DATA={"STATIONS": [{"key": "s1", "unit": "第 1 單元", "name": "邀請朋友", "emoji": "💌", "color": "var(--s1)", "soft": "var(--s1-soft)", "cultureTopic": "科技的進步對聾人聯絡方式的影響", "cultureText": "聾人的溝通方式會隨著通訊科技的發展而有所改變。", "cultureQs": ["隨著通訊科技的進步，聾人彼此的聯繫方式有什麼變化？", "科技的發展對聾人生活帶來了什麼改變？"], "vocab": "生日、慶祝、邀請(你)／邀請(我)、傳簡訊、對不起、確定、不確定、鋼琴", "cards": [{"id": "s1a", "type": "情境任務", "title": "傳簡訊邀請朋友", "body": "這個星期天是你的生日，你想邀請朋友來家裡慶生。用手語演出你傳簡訊邀請朋友的樣子，記得說清楚時間和地點。", "hint": "提示詞彙：現在 星期天／我 生日／想 邀請(你)／家 來 生日 慶祝"}, {"id": "s1b", "type": "情境任務", "title": "朋友回信了", "body": "你是收到邀請的朋友，從三種回覆裡選一種演出來：①可以去 ②星期天要學鋼琴，沒辦法去 ③不確定有沒有空。選②或③的人，記得先打「對不起」再說明原因。", "hint": "提示詞彙：邀請(我) 謝謝／對不起／鋼琴 學 要／空 有沒有 不確定／如果 確定，再 告訴(你)"}, {"id": "s1c", "type": "手語表達", "title": "邀請你來慶生", "body": "請用臺灣手語打出下面的句子，注意「邀請(你)」的移動方向朝向被邀請的人。", "gloss": "現在 星期天 我 生日，想 邀請(你) 家 來 生日 慶祝。", "trans": "這個星期天是我的生日，想邀請你來我家慶生。"}, {"id": "s1d", "type": "手語表達", "title": "七個朋友的回覆", "body": "請用臺灣手語打出下面的句子，數字和「可以／沒有辦法／不確定」要配對清楚。", "gloss": "朋友 七 妹妹 (妹妹)邀請(朋友)，來 可以 四，來 沒有辦法 二，來 不確定 一。", "trans": "妹妹邀請了七個朋友，四個可以來，兩個沒有辦法來，一個不確定。"}, {"id": "s1e", "type": "聾人文化", "title": "討論題 1：聯繫方式有什麼變化？", "discuss": "隨著通訊科技的進步，聾人彼此的聯繫方式有什麼變化？", "body": "任務：用課本圖裡的工具回答這一題，演出三個時代——以前用傳真機、呼叫器，只能等消息、收到號碼還要找電話；後來有手機簡訊、Email，可以自己打字聯絡；現在用 Line、臉書、Instagram 和視訊，馬上就能傳訊息、開視訊直接打手語。演完用手語總結變化：從等消息變成即時聯絡，從只能看文字變成看得到手語和表情。", "hint": "回答要講到三個時代的工具：傳真機／呼叫器 → 手機簡訊／Email → Line／視訊，並說出變快、變方便在哪裡。"}, {"id": "s1f", "type": "聾人文化", "title": "討論題 2：科技帶來什麼改變？", "discuss": "科技的發展對聾人生活帶來了什麼改變？", "body": "任務：先和同學討論，想出兩個科技改變聾人生活的例子（例如妹妹傳簡訊邀請朋友，馬上就收到回覆；遠方的朋友沒辦法來，也能開視訊一起唱生日快樂歌），選一個演出來。演完用一句手語總結：聯絡更快了、不用等別人幫忙傳話、朋友再遠也像在身邊。", "hint": "重點不是背答案，是舉得出生活裡的例子：邀請朋友、約時間、遠方聊天，科技讓聾人自己就能聯絡。"}]}, {"key": "s2", "unit": "第 2 單元", "name": "買蛋糕", "emoji": "🎂", "color": "var(--s2)", "soft": "var(--s2-soft)", "cultureTopic": "與聽障同學溝通時應注意事項", "cultureText": "座位：盡量排成圓形或是U型，讓聽障同學能夠直接和同學面對面溝通。發言者：避免多人同時發言，發言時盡量面向聽障同學，讓聽障同學能清楚看到手勢動作及臉部表情。輔助工具：適時提供書面語協助聽障同學了解討論內容。", "cultureQs": ["進行小組討論時，若聽障同學是使用手語溝通，我們應該如何讓聽障同學理解其他同學傳達的訊息？", "在小組討論中，如何讓其他同學理解聽障同學傳達的訊息？"], "vocab": "蛋糕、自己選、麵包店、奶油、草莓、巧克力、吋、想到、適合、幾歲、蠟燭", "cards": [{"id": "s2a", "type": "情境任務", "title": "我自己選蛋糕", "body": "你是妹妹，走進麵包店，看到各式各樣的蛋糕，奶油、草莓、巧克力全部都有。你要自己選，決定買草莓蛋糕——用手語告訴媽媽你的決定。", "hint": "提示詞彙：蛋糕 各式各樣 有／奶油 草莓 巧克力 全部 有／草莓 蛋糕 決定 買"}, {"id": "s2b", "type": "情境任務", "title": "幾吋才剛剛好", "body": "媽媽想買八吋的蛋糕，你想到朋友會來家裡，八吋太小了，十二吋又太大了，十吋剛剛好。用手語說服媽媽買十吋的，大小的感覺要用表情和動作表現出來。", "hint": "提示詞彙：想到 朋友 家 來 會／蛋糕 吋 八 小／吋 十二 大／吋 十 適合 棒"}, {"id": "s2c", "type": "手語表達", "title": "十吋剛剛好", "body": "請用臺灣手語打出下面的句子，「小」和「大」的表情要不一樣，「適合 棒」要露出滿意的表情。", "gloss": "蛋糕 吋 八 小，吋 十二 大，吋 十 適合 棒。", "trans": "八吋的蛋糕太小了，十二吋的蛋糕太大了，十吋的蛋糕剛剛好。"}, {"id": "s2d", "type": "手語表達", "title": "八根蠟燭", "body": "請用臺灣手語打出下面的對話，注意「問(妹妹)」的方向朝向妹妹。", "gloss": "老闆 問(妹妹)：「你 現在 幾歲？」妹妹 回答：「我 現在 八歲，蠟燭 八 要。」", "trans": "老闆問妹妹：「你今年幾歲？」妹妹回答：「我今年八歲，我需要八根蠟燭。」"}, {"id": "s2e", "type": "聾人文化", "title": "討論題 1：怎麼讓聽障同學懂我們？", "discuss": "進行小組討論時，若聽障同學是使用手語溝通，我們應該如何讓聽障同學理解其他同學傳達的訊息？", "body": "任務：依課本的三點演出來回答這一題——情境是小組討論慶生會要買幾吋蛋糕。先把座位排成圓形或 U 型，讓大家面對面；發言時一次一個人、面向聽障同學，讓他看清楚手勢和臉部表情；重要的內容再用書面語寫下來輔助。演完用手語總結這三件事：座位面對面、一次一人發言、書面語幫忙。", "hint": "課本三個重點：座位圓形或U型、避免多人同時發言並面向聽障同學、適時提供書面語。"}, {"id": "s2f", "type": "聾人文化", "title": "討論題 2：怎麼讓我們懂聽障同學？", "discuss": "在小組討論中，如何讓其他同學理解聽障同學傳達的訊息？", "body": "任務：先討論，再演出來——聽障同學用手語表達「我想買草莓蛋糕，十吋剛剛好」，其他同學要專心看著他打完；看不懂的地方，禮貌地請他再打一次，或請他寫下來；最後用書面語或手語確認：「草莓蛋糕、十吋，對嗎？」不要假裝懂。演完用手語總結：眼睛看著他、給他時間表達、不懂就問。", "hint": "關鍵是雙向的：不只要讓他懂我們，也要認真看他打手語，確認意思，不假裝聽懂。"}]}, {"key": "s3", "unit": "第 3 單元", "name": "準備慶生會", "emoji": "🎈", "color": "var(--s3)", "soft": "var(--s3-soft)", "cultureTopic": "臺灣手語的同義詞", "cultureText": "下面每一個詞彙都有兩種不同的打法，你知道哪一個是依照事物的外形，哪一個是動作的模擬嗎？（腳踏車、鳳梨）", "cultureQs": ["為什麼同一詞彙會有兩種不同的打法？", "還有哪些詞彙也會有不同的打法？請舉例說明。"], "vocab": "慶生會、客廳、布置、氣球二十、玉米濃湯、漢堡、披薩、送(他)、玩具、祝福、禮物、卡片、花、帽子", "cards": [{"id": "s3a", "type": "情境任務", "title": "分工準備慶生會", "body": "星期天早上全家開始準備慶生會：媽媽要煮玉米濃湯，爸爸會準備漢堡和披薩，你和哥哥幫忙布置客廳。用手語把工作分配給大家。", "hint": "提示詞彙：慶生會 開始 準備／玉米濃湯 媽媽 煮 要／漢堡 披薩 爸爸 準備 會／客廳 布置 我們兩個 幫忙"}, {"id": "s3b", "type": "情境任務", "title": "送妹妹禮物", "body": "爸爸媽媽想送妹妹腳踏車，你要送她玩具。演出你把禮物送給妹妹，並祝福她：「生日快樂，每天開心！」注意「送」和「祝福」的方向都要朝向妹妹。", "hint": "提示詞彙：妹妹 我 玩具 (我)送(妹妹) 要／祝福(她)：生日 快樂，每天 開心！"}, {"id": "s3c", "type": "手語表達", "title": "布置客廳", "body": "請用臺灣手語打出下面的句子，數量「二十」放在氣球後面。", "gloss": "客廳 布置 我 哥哥 我們兩個 幫忙，氣球 二十 我 準備 有。", "trans": "哥哥和我幫忙布置客廳，我準備了二十個氣球。"}, {"id": "s3d", "type": "手語表達", "title": "祝福妹妹", "body": "請用臺灣手語打出下面的句子，注意「送(妹妹)」和「祝福(她)」的方向朝向妹妹。", "gloss": "妹妹 我 玩具 (我)送(妹妹) 要，再 祝福(她)：「生日 快樂，每天 開心！」", "trans": "我要送她玩具，並且祝福她：「生日快樂，天天開心！」"}, {"id": "s3e", "type": "聾人文化", "title": "討論題 1：為什麼有兩種打法？", "discuss": "為什麼同一詞彙會有兩種不同的打法？", "body": "任務：用課本的「腳踏車」和「鳳梨」回答這一題——每個詞彙都有兩種打法，一種依照事物的外形，一種模擬使用它的動作。先把兩種打法打出來（或比出外形和動作），再用手語說明：手語可以從「看起來像什麼」來創造詞彙，也可以從「用起來怎麼做」來創造，所以同一個詞彙會有兩種不同的打法。最後請同學猜猜你剛才打的是外形還是動作。", "hint": "回答的結論句：外形／一樣／動作／模擬／所以／打法／二。兩種來源都講到，才算回答完整。"}, {"id": "s3f", "type": "聾人文化", "title": "討論題 2：還有哪些詞彙有不同打法？", "discuss": "還有哪些詞彙也會有不同的打法？請舉例說明。", "body": "任務：想一個課本以外的例子，打出來並說明為什麼有不同打法。例如第 1 單元的「姑姑」：爸爸的姊姊和爸爸的妹妹打法不一樣；或第 2 單元的「蛋糕」：先比出蛋糕的外形，再模擬吹蠟燭的動作。打完請同學猜意思，再用手語公布答案並說明理由。", "hint": "想不出來就回想這冊學過的：姑姑（姊姊／妹妹）、蛋糕（外形＋吹蠟燭）、決定和確定（打法相同也可以比較）。"}]}, {"key": "s4", "unit": "第 4 單元", "name": "唱生日快樂歌", "emoji": "🎵", "color": "var(--s4)", "soft": "var(--s4-soft)", "cultureTopic": "認識聾劇團", "cultureText": "聾劇團的表演是聾人在文化藝術上創造力展現的一種方式。", "cultureQs": ["你覺得聾劇團表演時，可以準備什麼來幫助觀眾理解表演的內容？", "你還知道哪些與聾人有關的藝術表演團體？"], "vocab": "唱、祝(你)、遠、國外、高、胖、戴眼鏡、剛剛、知道、驚訝、感動、前幾天、忘記、難過、記得、幸福", "cards": [{"id": "s4a", "type": "情境任務", "title": "遠方來的朋友", "body": "有一位朋友從很遠的地方來幫妹妹慶生，他高高胖胖的、戴著眼鏡，你剛剛才知道他從國外來，驚訝又感動。用手語歡迎他，說說你的感覺。", "hint": "提示詞彙：有 朋友 遠 來／他 高 胖 戴眼鏡／剛剛 知道 他 國外 來／驚訝 感動"}, {"id": "s4b", "type": "情境任務", "title": "被忘記的生日", "body": "前幾天有位朋友生日，大家忘記了，他很難過。你想補送祝福，用手語安慰他，並祝他生日快樂。", "hint": "提示詞彙：前幾天 有 朋友 生日／大家 忘記／他 難過 很／祝(你) 生日 快樂"}, {"id": "s4c", "type": "手語表達", "title": "一起唱生日快樂歌", "body": "請用臺灣手語打出下面的句子，「祝(你)」的方向朝向壽星，表情要開心。", "gloss": "客廳 大家 坐++，生日 快樂 唱 一起，「祝(你) 生日 快樂！祝(你) 生日 快樂！」", "trans": "大家坐在客廳，一起唱生日快樂歌：「祝你生日快樂！祝你生日快樂！」"}, {"id": "s4d", "type": "手語表達", "title": "好幸福", "body": "請用臺灣手語打出下面的句子，「幸福」的表情要溫暖滿足。", "gloss": "妹妹 今天 生日，人 多 記得 幫(她) 慶祝，她 覺得 自己 幸福。", "trans": "妹妹今天生日，有這麼多人記得還幫她慶祝，覺得自己好幸福。"}, {"id": "s4e", "type": "聾人文化", "title": "討論題 1：準備什麼幫助觀眾理解？", "discuss": "你覺得聾劇團表演時，可以準備什麼來幫助觀眾理解表演的內容？", "body": "任務：先和同學討論，想出兩個幫助觀眾理解的方法（例如投影字幕或文字、旁邊有手語翻譯員、演員用清楚的臉部表情和身體動作說故事、節目單先介紹劇情），選一個方法演出來：你們演一小段慶生會的戲，觀眾看不懂時，用你選的方法幫忙。演完用手語總結你的答案：準備這些，是為了讓看的人跟得上劇情。", "hint": "想一想觀眾需要什麼：看得懂劇情、跟得上誰在說話、感受得到情緒——你的方法要解決其中一個。"}, {"id": "s4f", "type": "聾人文化", "title": "討論題 2：還有哪些聾人藝術團體？", "discuss": "你還知道哪些與聾人有關的藝術表演團體？", "body": "任務：先和同學分享你知道的——聾劇團、手語歌表演、聾人舞蹈等等；如果還不太知道，也沒關係，用手語介紹課本說的聾劇團：聾人用手語、臉部表情和身體動作說故事，是聾人在文化藝術上創造力的展現。最後說說你想看什麼樣的聾人藝術表演，為什麼。", "hint": "重點是說得出聾劇團的特色：不用聲音，用手語和表情表演；這是聾人文化的一部分。"}]}, {"key": "s5", "unit": "第 5 單元", "name": "許願", "emoji": "🕯️", "color": "var(--s5)", "soft": "var(--s5-soft)", "cultureTopic": "聾人溝通的輔助科技", "cultureText": "即時語音辨識系統是近年來有助聾人的科技產品。有人試著發明可以將手語翻譯成聲音和文字的手語人工智慧辨識系統。", "cultureQs": ["即時語音辨識系統能辨識說話的內容並轉成文字，這對聾人有什麼幫助？", "你知道還有什麼可以改善聽人與聾人溝通的新科技嗎？"], "vocab": "許願、好奇、宣布、願望、第一／第二／第三、溜直排輪、記錄機器、發明、得到、秘密、吹蠟燭、熄滅、解釋、留、回憶、以後", "cards": [{"id": "s5a", "type": "情境任務", "title": "宣布三個願望", "body": "你是妹妹，生日快樂歌唱完，大家好奇你會許什麼願。你大聲宣布：第一個願望是趕快學會溜直排輪，第二個願望是成功發明記錄機器，第三個願望是秘密，不能說！", "hint": "提示詞彙：願望 第一 溜直排輪 學 會 趕快／第二 記錄 機器 發明 得到／第三 秘密"}, {"id": "s5b", "type": "情境任務", "title": "好奇問妹妹", "body": "兩人一組演出：你好奇問妹妹「發明記錄機器要做什麼？」妹妹解釋：她要留住大家的笑聲和快樂，長大以後可以重溫回憶。", "hint": "提示詞彙：記錄 機器 發明 做 什麼？／你們 笑 快樂 我 留 要／長大 以後 再 回憶 可以"}, {"id": "s5c", "type": "手語表達", "title": "妹妹許願", "body": "請用臺灣手語打出下面的句子，注意疑問詞「什麼」放在句子中間。", "gloss": "生日 快樂 唱 完，妹妹 許願 什麼 我們 好奇。", "trans": "生日快樂歌唱完後，大家正好奇妹妹會許什麼願。"}, {"id": "s5d", "type": "手語表達", "title": "留住快樂", "body": "請用臺灣手語打出下面的句子，分清楚「以後」和「以前」的打法不一樣。", "gloss": "你們 笑 快樂 我 留 要，長大 以後，再 回憶 可以。", "trans": "我要留住你們的笑聲和快樂，長大之後，可以重溫回憶。"}, {"id": "s5e", "type": "聾人文化", "title": "討論題 1：語音辨識有什麼幫助？", "discuss": "即時語音辨識系統能辨識說話的內容並轉成文字，這對聾人有什麼幫助？", "body": "任務：演出來回答這一題——慶生會上聽人朋友聊天說話，手機的即時語音辨識把說話內容馬上轉成文字，聾人看著文字就懂大家在說什麼，不用等別人翻譯，也能一起聊天、一起笑。演完用手語總結三個幫助：即時看懂別人說的話、自己就能溝通、聚會時不被晾在一邊。", "hint": "課本關鍵字：即時、辨識、轉成文字。你的演出要讓大家看到「說話 → 文字」馬上出現的過程。"}, {"id": "s5f", "type": "聾人文化", "title": "討論題 2：還有什麼新科技？", "discuss": "你知道還有什麼可以改善聽人與聾人溝通的新科技嗎？", "body": "任務：用課本提到的手語人工智慧辨識系統回答——它試著把手語翻譯成聲音和文字。演出來：你打手語說「生日快樂」，機器把手語翻成文字給聽人朋友看，朋友馬上懂了。也可以舉視訊、簡訊等例子。最後用手語說說你希望未來的科技還能幫什麼忙。", "hint": "回想第 1 站：科技改變了聾人聯絡方式；這一站是科技幫聽人和聾人互相看懂、聽懂。"}]}], "SCRIPT_CATS": [{"key": "reply", "title": "朋友的回覆", "from": "第1單元", "color": "var(--s1)", "def": 0, "options": [{"label": "四個可以來", "g": "來 可以 四", "t": "四個可以來"}, {"label": "有人要學鋼琴", "g": "鋼琴 學 要，來 沒有辦法 二", "t": "兩個要學鋼琴，沒辦法來"}, {"label": "一個不確定", "g": "空 有沒有 不確定 一", "t": "一個不確定有沒有空"}]}, {"key": "flavor", "title": "蛋糕口味", "from": "第2單元", "color": "var(--s2)", "def": 0, "options": [{"label": "草莓", "g": "草莓", "t": "草莓"}, {"label": "巧克力", "g": "巧克力", "t": "巧克力"}, {"label": "奶油", "g": "奶油", "t": "奶油"}]}, {"key": "size", "title": "蛋糕大小", "from": "第2單元", "color": "var(--s2)", "def": 0, "options": [{"label": "十吋剛剛好", "g": "吋 十 適合 棒", "t": "十吋剛剛好"}, {"label": "十二吋大大的", "g": "吋 十二 大，朋友 多 吃 可以", "t": "十二吋大大的，朋友多也夠吃"}, {"label": "八吋小小的", "g": "吋 八 小，家人 吃 適合", "t": "八吋小小的，家人吃剛好"}]}, {"key": "food", "title": "慶生會食物", "from": "第3單元", "color": "var(--s3)", "def": 0, "options": [{"label": "玉米濃湯", "g": "玉米濃湯 媽媽 煮 要", "t": "媽媽要煮玉米濃湯"}, {"label": "漢堡和披薩", "g": "漢堡 披薩 爸爸 準備 會", "t": "爸爸會準備漢堡和披薩"}, {"label": "鳳梨雞湯", "g": "鳳梨雞湯 我們 煮 準備", "t": "我們準備煮鳳梨雞湯"}, {"label": "湯圓", "g": "湯圓 媽媽 煮 準備", "t": "媽媽準備煮湯圓"}]}, {"key": "gift", "title": "送的禮物", "from": "第3單元", "color": "var(--s3)", "def": 0, "options": [{"label": "玩具", "g": "玩具", "t": "玩具"}, {"label": "腳踏車", "g": "腳踏車", "t": "腳踏車"}, {"label": "卡片", "g": "卡片", "t": "卡片"}, {"label": "花", "g": "花", "t": "花"}, {"label": "帽子", "g": "帽子", "t": "帽子"}]}, {"key": "culture", "title": "聾人文化情境", "from": "聾人文化", "color": "var(--accent)", "def": 0, "options": [{"label": "傳簡訊聯絡", "g": "傳簡訊 聯絡", "t": "用傳簡訊聯絡"}, {"label": "座位排圓形面對面", "g": "座位 圓形 坐++ 面對面 聊天", "t": "座位排成圓形，面對面聊天"}, {"label": "聾劇團式表演", "g": "表演 像 聾劇團，表情 清楚", "t": "像聾劇團一樣表演，表情清楚"}, {"label": "即時語音辨識轉文字", "g": "即時語音辨識 用，說話 文字 變", "t": "用即時語音辨識，把說話變成文字"}]}, {"key": "wish", "title": "許的願望", "from": "第5單元", "color": "var(--s5)", "def": 0, "options": [{"label": "學會溜直排輪", "g": "溜直排輪 學 會 趕快", "t": "趕快學會溜直排輪"}, {"label": "發明記錄機器", "g": "記錄 機器 發明 得到", "t": "成功發明記錄機器"}, {"label": "每天開心", "g": "每天 開心", "t": "每天開心"}]}, {"key": "mood", "title": "快樂的結尾", "from": "第4・5單元", "color": "var(--s4)", "def": 0, "options": [{"label": "好幸福", "g": "幸福", "t": "好幸福"}, {"label": "好開心", "g": "開心 很", "t": "好開心"}, {"label": "好快樂", "g": "快樂 很", "t": "好快樂"}]}]};
 const STATIONS=DATA.STATIONS;let SCRIPT_CATS=DATA.SCRIPT_CATS;
