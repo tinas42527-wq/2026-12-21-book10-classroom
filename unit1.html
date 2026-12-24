@@ -107,6 +107,9 @@ span.tok{cursor:pointer;border-radius:7px;padding:1px 3px}span.tok:hover,span.to
 #pop .exedit label{display:block;font-weight:800;color:var(--dark);margin:8px 0 4px;font-size:14px}
 #pop .exedit input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--c2);background:#fff;color:var(--dark)}
 #pop .exmsg{margin-top:8px}
+#pop .popnav{position:sticky;bottom:-1px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 2px 2px;background:#fff}
+#pop .popnav button{min-height:46px;padding:8px 20px;border-radius:999px;font-size:17px;font-weight:800;margin:0;flex:1;max-width:210px}
+#pop .popcount{color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
 #pop .x{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;margin:0;border-radius:50%;font-size:22px;line-height:1}.score{font-weight:800;color:var(--dark);font-size:18px}.ordmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}.ordmeta .score,#qTitle{background:var(--c1);border:1.5px solid var(--c2);border-radius:999px;padding:5px 16px;font-weight:800;color:var(--dark);font-size:18px;margin:0;line-height:1.4;white-space:nowrap}#order .task-btns{margin-left:0}
 @media (max-width:640px){
 main{padding:10px 10px 48px}
@@ -132,6 +135,7 @@ button.tok{font-size:17px;padding:7px 14px}
 #pop .ex .g{font-size:21px}
 #pop .ex .z{font-size:17px}
 #pop .x{top:10px;right:10px;width:42px;height:42px;font-size:20px}
+#pop .popnav{gap:8px;padding-top:8px}#pop .popnav button{min-height:44px;padding:7px 10px;font-size:16px}
 }
 /* ===== Muse 版設計移植（2026-12-22）：hero 卡片/襯線標題/區塊標籤/白卡片/粉嫩色票 ===== */
 :root{--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
@@ -632,6 +636,7 @@ section{margin:30px 0 0}
 <div class="badge2" id="popbadge"></div><div class="word" id="popword"></div>
 <div id="popbody"><div class="noimg">載入中…</div></div>
 <div class="ex"><div class="exhead"><div class="lab">例句<span class="small" id="popExMark"></span></div><button id="popExEditBtn" onclick="toggleExampleEdit()">編輯例句</button><button onclick="resetExample()">還原預設</button></div><div class="g" id="popExG"></div><div class="z" id="popExZ"></div><div class="exedit" id="popExEdit" style="display:none"></div><p class="small exmsg" id="popExMsg"></p></div>
+<div class="popnav"><button type="button" onclick="navPop(-1)" aria-label="上一個詞彙">‹ 上一個</button><span class="popcount" id="popCount"></span><button type="button" onclick="navPop(1)" aria-label="下一個詞彙">下一個 ›</button></div>
 </div></div>
 <script>
 const U={"n": 1, "title": "邀請朋友", "video": "1_yQ8aqvlKkseanXc2VXEMiD_GcZOm4mA", "start": 223, "times": [232.8, 238.6, 243.5, 248.5, 254.8, 257.8, 263.3, 269.2, 271.6, 276.8, 281.0, 284.7, 288.4, 291.4], "lesson": [["現在 星期天 妹妹 生日。", "這個星期天是妹妹的生日。"], ["妹妹 早上 開始 傳簡訊：", "她從早上就開始發簡訊："], ["「現在 星期天 我 生日，", "「這個星期天是我的生日，"], ["想 邀請(你) 家 來 生日 慶祝。」", "想邀請你來我家慶生。」"], ["下午 朋友 傳簡訊(妹妹)：", "下午收到了幾位朋友的回信："], ["「邀請(我) 謝謝，我 去 可以。」", "「謝謝邀請我，我可以去。」"], ["「對不起，星期天 我 鋼琴 學 要，", "「對不起，星期天我要學鋼琴，"], ["去 沒有辦法。」", "我沒辦法去。」"], ["「對不起，星期天 空 有沒有 不確定。", "「抱歉，還不確定星期天是不是有空。"], ["如果 確定，再 告訴(你)。」", "如果確定，再告訴你。」"], ["朋友 七 妹妹 (妹妹)邀請(朋友)，", "妹妹邀請了七個朋友，"], ["來 可以 四，", "四個可以來，"], ["來 沒有辦法 二，", "兩個沒有辦法來，"], ["來 不確定 一。", "一個不確定。"]], "vocab": ["生日", "慶祝", "邀請(你)", "邀請(我)", "傳簡訊", "鋼琴", "彈鋼琴", "對不起", "確定", "演講", "電影", "不確定", "姑姑(爸爸的姊姊)", "姑姑(爸爸的妹妹)", "叔叔"], "patterns": [["邀請者＋被邀請者＋(邀請者)邀請(被邀請者)＋做某事", [["老師 朋友 (老師)邀請(朋友) 演講。", "老師邀請朋友來演講。"], ["我們 老師 (我們)邀請(老師) 拍照 一起。", "我們邀請老師一起拍照。"]]], ["某人＋去＋做某事＋肯定程度", [["妹妹 去 騎腳踏車 確定。", "妹妹確定會去騎腳踏車。"], ["哥哥 去 打棒球 不確定。", "哥哥不確定是否去打棒球。"]]]], "slots": [["對話練習一", "哥哥昨天去歌唱比賽，他邀請朋友一起合唱，邀請妹妹彈鋼琴，邀請爸爸媽媽去看比賽。", [["問：哥哥 朋友 (哥哥)邀請(朋友) 做 什麼？／哥哥邀請朋友做什麼？", "答：他 朋友 (他)邀請(朋友) 唱歌 一起。／他邀請朋友一起唱歌。"], ["哥哥 妹妹 (哥哥)邀請(妹妹) 做 什麼？／哥哥邀請妹妹做什麼？", "他 妹妹 (他)邀請(妹妹) 彈鋼琴。／他邀請妹妹彈鋼琴。"], ["哥哥 爸爸 媽媽 (哥哥)邀請(爸爸媽媽) 做 什麼？／哥哥邀請爸爸媽媽做什麼？", "他 爸爸 媽媽 (他)邀請(爸爸媽媽) 比賽 看。／他邀請爸爸媽媽去看比賽。"]]], ["對話練習二", "妹妹最近不喜歡出門。爸爸約她去餐廳吃飯，她說不確定；哥哥約她去圖書館讀書，她說沒辦法去；弟弟約她去看電影，她馬上答應。", [["問：妹妹 去 外面 吃飯 會？／妹妹會去餐廳吃飯嗎？", "答：她 去 外面 吃飯 不確定。／她不確定要不要去餐廳吃飯。"], ["妹妹 去 圖書館 讀書 會？／妹妹會去圖書館讀書嗎？", "她 去 圖書館 讀書 沒有辦法。／她沒辦法去圖書館讀書。"], ["妹妹 去 電影 欣賞 會？／妹妹會去看電影嗎？", "她 去 電影 欣賞 確定。／她確定會去看電影。"]]], ["看圖說故事", "下週日是奶奶七十歲生日，爺爺邀請家人和朋友到家裡慶生。爸爸、媽媽、哥哥、姊姊和我可以去，叔叔和姑姑不確定，奶奶的朋友沒有辦法去。", [["誰 來 可以？", "爸爸、媽媽、哥哥、姊姊、我 來 可以。"], ["誰 來 不確定？誰 來 沒有辦法？", "叔叔 姑姑 不確定，奶奶 朋友 來 沒有辦法。"]]]], "task_title": "邀請與回應", "cats": [["誰生日", ["妹妹", "哥哥", "姊姊", "奶奶", "朋友"]], ["也邀請誰", ["朋友", "老師", "叔叔", "姑姑", "同學"]], ["活動", ["慶祝生日", "唱歌", "拍照", "吃蛋糕"]], ["時間", ["星期天", "星期六", "明天", "下星期日"]], ["地點", ["家", "學校", "餐廳", "公園"]], ["回應", ["去 可以", "去 不確定", "去 沒有辦法"]], ["原因", ["有空", "要學鋼琴", "要讀書", "有事", "身體不舒服", "不確定有沒有空", "要問媽媽"]], ["聯絡方式", ["傳簡訊", "Line", "視訊"]], ["結尾", ["謝謝邀請我", "再告訴你", "明天見", "生日快樂"]]], "script": [["邀請者", "{3} {0} 生日，想 邀請(你) {4} 來 {2}。", "{3}是{0}的生日，想邀請你來{4}{2}。"], ["朋友", "邀請(我) 謝謝！", "謝謝邀請我！"], ["邀請者", "{1} 我 邀請(他們) 也。", "我也邀請了{1}。"], ["朋友", "我 {6}，所以 {5}。", "我{6}，所以{5}。"], ["邀請者", "好，{7} 聯絡 我們。", "好，我們用{7}聯絡。"], ["朋友", "好，我 記得。", "好，我記得了。"], ["邀請者", "希望 慶生會 順利。", "希望慶生會順利。"], ["朋友", "{8}！", "{8}！"], ["邀請者", "{3} {4} 見 希望。", "希望{3}在{4}見。"], ["朋友", "禮物 我 準備，{0} 給 想。", "我想準備禮物給{0}。"], ["邀請者", "好，謝謝 你。", "好，謝謝你。"]], "extra": [["老師 朋友 邀請(朋友) 演講", "老師邀請朋友演講"], ["我們 老師 邀請(老師) 拍照 一起", "我們邀請老師一起拍照"], ["妹妹 去 騎腳踏車 確定", "妹妹確定去騎腳踏車"], ["哥哥 去 打棒球 不確定", "哥哥不確定去打棒球"], ["妹妹 早上 傳簡訊 開始", "妹妹早上開始傳簡訊"], ["邀請(我) 謝謝 去 可以", "謝謝邀請我可以去"], ["星期天 我 鋼琴 學 要", "星期天我要學鋼琴"], ["朋友 七 妹妹 邀請(朋友)", "妹妹邀請七個朋友"], ["來 可以 四", "四個可以來"], ["如果 確定 再 告訴(你)", "如果確定再告訴你"]], "rules": [{"t": "allow", "i": 5, "iv": ["去 可以"], "j": 6, "jv": ["有空"]}, {"t": "allow", "i": 5, "iv": ["去 不確定"], "j": 6, "jv": ["不確定有沒有空", "要問媽媽"]}, {"t": "allow", "i": 5, "iv": ["去 沒有辦法"], "j": 6, "jv": ["要學鋼琴", "要讀書", "有事", "身體不舒服"]}, {"t": "allow", "i": 5, "iv": ["去 可以"], "j": 8, "jv": ["謝謝邀請我", "明天見", "生日快樂"]}, {"t": "allow", "i": 5, "iv": ["去 不確定"], "j": 8, "jv": ["再告訴你", "謝謝邀請我"]}, {"t": "allow", "i": 5, "iv": ["去 沒有辦法"], "j": 8, "jv": ["謝謝邀請我", "生日快樂"]}, {"t": "allow", "i": 3, "iv": ["星期天", "星期六", "下星期日"], "j": 8, "jv": ["謝謝邀請我", "再告訴你", "生日快樂"]}, {"t": "allow", "i": 0, "iv": ["朋友"], "j": 1, "jv": ["老師", "叔叔", "姑姑", "同學"]}], "examples": {"生日": ["現在 星期天 妹妹 生日。", "這個星期天是妹妹的生日。"], "慶祝": ["想 邀請(你) 家 來 生日 慶祝。」", "想邀請你來我家慶生。」"], "邀請(你)": ["想 邀請(你) 家 來 生日 慶祝。」", "想邀請你來我家慶生。」"], "邀請(我)": ["「邀請(我) 謝謝，我 去 可以。」", "「謝謝邀請我，我可以去。」"], "傳簡訊": ["妹妹 早上 開始 傳簡訊：", "她從早上就開始發簡訊："], "鋼琴": ["「對不起，星期天 我 鋼琴 學 要，", "「對不起，星期天我要學鋼琴，"], "彈鋼琴": ["他 妹妹 (他)邀請(妹妹) 彈鋼琴。", "他邀請妹妹彈鋼琴。"], "對不起": ["「對不起，星期天 我 鋼琴 學 要，", "「對不起，星期天我要學鋼琴，"], "確定": ["妹妹 去 騎腳踏車 確定。", "妹妹確定會去騎腳踏車。"], "演講": ["老師 朋友 (老師)邀請(朋友) 演講。", "老師邀請朋友來演講。"], "電影": ["妹妹 去 電影 欣賞 會？", "妹妹會去看電影嗎？"], "不確定": ["「對不起，星期天 空 有沒有 不確定。", "「抱歉，還不確定星期天是不是有空。"], "姑姑(爸爸的姊姊)": ["這 姑姑(爸爸的姊姊)。", "這是姑姑(爸爸的姊姊)。"], "姑姑(爸爸的妹妹)": ["這 姑姑(爸爸的妹妹)。", "這是姑姑(爸爸的妹妹)。"], "叔叔": ["這 叔叔。", "這是叔叔。"]}};
@@ -1078,7 +1083,7 @@ function resetVocab(){vocabList=[...U.vocab];editVocab=[...U.vocab];vocabDeleted
  renderVocab();if(vocabEditing)renderVocabEdit("已還原預設詞彙・保存到雲端中…");
  saveVocabCloud("已還原預設詞彙");}
 renderVocab();loadVocabCloud();
-function closePop(){$("#pop").style.display="none";}
+function closePop(){popSeq++;exEditing=false;$("#pop").style.display="none";}
 function defaultExampleOf(w){if(U.examples[w])return U.examples[w];
  const s=lessonList.find(s=>s.g.split(/\s+/).some(t=>t.replace(/[，。！？、：；「」『』…]/g,"")===w))||lessonList.find(s=>s.g.includes(w));
  return s?[s.g,s.z]:["我 "+w+"。","我"+w+"。"];}
@@ -1143,7 +1148,7 @@ async function resetExample(){if(!popWord)return;const w=popWord;
  exMsg="保存到雲端中…";renderExample(w);
  await syncExamples("已還原預設例句（雲端）✓");}
 loadExamplesCloud();
-let popWord="";
+let popWord="",popIdx=-1,popSeq=0;
 function popTools(w){popWord=w;return '<div class="imgtools"><label class="imgbtn">更換圖片<input type="file" accept="image/*" hidden onchange="uploadVocabImg(this)"></label><span class="small" id="popImgMsg"></span></div>';}
 async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!popWord)return;
  const w=popWord,msg=$("#popImgMsg");if(msg)msg.textContent="上傳中…";
@@ -1157,12 +1162,29 @@ async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!pop
   const m2=$("#popImgMsg");if(m2)m2.textContent="已存到雲端 ✓";
   renderVocab();
  }catch(e){const m2=$("#popImgMsg");if(m2)m2.textContent="失敗："+e.message+"，請再試一次";}}
-async function showVocab(w,src){$("#popbadge").textContent="第10冊第"+U.n+"單元";
- $("#popword").textContent=w;popWord=w;exEditing=false;exMsg="";renderExample(w);
- $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">載入中…</div>')+popTools(w);
- $("#pop").style.display="grid";
+async function showVocab(w,src){const seq=++popSeq;
+ $("#popbadge").textContent="第10冊第"+U.n+"單元";
+ $("#popword").textContent=w;popWord=w;popIdx=vocabList.indexOf(w);exEditing=false;exMsg="";renderExample(w);
+ const pc=$("#popCount");if(pc)pc.textContent=popIdx>=0?("第 "+(popIdx+1)+" / "+vocabList.length+" 個"):"";
+ $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+vEsc(w)+'">':'<div class="noimg">載入中…</div>')+popTools(w);
+ $("#pop").style.display="grid";const bx=$("#pop .box");if(bx)bx.scrollTop=0;
  if(!src){try{src=await vocabImg(w);}catch(_ ){src=null;}
-  $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">尚無圖片</div>')+popTools(w);}}
+  if(seq!==popSeq||popWord!==w)return;
+  $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+vEsc(w)+'">':'<div class="noimg">尚無圖片</div>')+popTools(w);}}
+function navPop(d){if(!vocabList.length)return;
+ if(exEditing){const gi=$("#popExGIn");if(gi&&gi.value.trim())saveExample(true);else exEditing=false;}
+ const cur=vocabList.indexOf(popWord);
+ const i=cur<0?(d>0?0:vocabList.length-1):(cur+d+vocabList.length)%vocabList.length;
+ const card=$$("#vocabGrid .card")[i];
+ showVocab(vocabList[i],card?card.dataset.src:undefined);}
+document.addEventListener("keydown",e=>{if($("#pop").style.display!=="grid")return;
+ const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+ if(e.key==="ArrowLeft")navPop(-1);else if(e.key==="ArrowRight")navPop(1);});
+(function(){let tx=null,ty=null;const pop=$("#pop");if(!pop)return;
+ pop.addEventListener("touchstart",e=>{const t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
+ pop.addEventListener("touchend",e=>{if(tx===null||exEditing)return;const t=e.changedTouches[0];
+  const dx=t.clientX-tx,dy=t.clientY-ty;tx=ty=null;
+  if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6)navPop(dx<0?1:-1);},{passive:true});})();
 
 /* 句型可編輯：名稱/公式/範例可改、範例新增/刪除，雲端保存（教室分流同課文） */
 const PAT_CLOUD="/book10unit"+U.n+"Patterns"+ROOM_SUFFIX+".json";

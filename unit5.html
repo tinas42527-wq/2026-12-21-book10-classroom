@@ -107,6 +107,9 @@ span.tok{cursor:pointer;border-radius:7px;padding:1px 3px}span.tok:hover,span.to
 #pop .exedit label{display:block;font-weight:800;color:var(--dark);margin:8px 0 4px;font-size:14px}
 #pop .exedit input[type=text]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--c2);background:#fff;color:var(--dark)}
 #pop .exmsg{margin-top:8px}
+#pop .popnav{position:sticky;bottom:-1px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:10px 2px 2px;background:#fff}
+#pop .popnav button{min-height:46px;padding:8px 20px;border-radius:999px;font-size:17px;font-weight:800;margin:0;flex:1;max-width:210px}
+#pop .popcount{color:var(--muted);font-size:14px;font-weight:700;white-space:nowrap}
 #pop .x{position:absolute;top:12px;right:12px;width:44px;height:44px;padding:0;margin:0;border-radius:50%;font-size:22px;line-height:1}.score{font-weight:800;color:var(--dark);font-size:18px}.ordmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}.ordmeta .score,#qTitle{background:var(--c1);border:1.5px solid var(--c2);border-radius:999px;padding:5px 16px;font-weight:800;color:var(--dark);font-size:18px;margin:0;line-height:1.4;white-space:nowrap}#order .task-btns{margin-left:0}
 @media (max-width:640px){
 main{padding:10px 10px 48px}
@@ -132,6 +135,7 @@ button.tok{font-size:17px;padding:7px 14px}
 #pop .ex .g{font-size:21px}
 #pop .ex .z{font-size:17px}
 #pop .x{top:10px;right:10px;width:42px;height:42px;font-size:20px}
+#pop .popnav{gap:8px;padding-top:8px}#pop .popnav button{min-height:44px;padding:7px 10px;font-size:16px}
 }
 /* ===== Muse 版設計移植（2026-12-22）：hero 卡片/襯線標題/區塊標籤/白卡片/粉嫩色票 ===== */
 :root{--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
@@ -632,6 +636,7 @@ section{margin:30px 0 0}
 <div class="badge2" id="popbadge"></div><div class="word" id="popword"></div>
 <div id="popbody"><div class="noimg">載入中…</div></div>
 <div class="ex"><div class="exhead"><div class="lab">例句<span class="small" id="popExMark"></span></div><button id="popExEditBtn" onclick="toggleExampleEdit()">編輯例句</button><button onclick="resetExample()">還原預設</button></div><div class="g" id="popExG"></div><div class="z" id="popExZ"></div><div class="exedit" id="popExEdit" style="display:none"></div><p class="small exmsg" id="popExMsg"></p></div>
+<div class="popnav"><button type="button" onclick="navPop(-1)" aria-label="上一個詞彙">‹ 上一個</button><span class="popcount" id="popCount"></span><button type="button" onclick="navPop(1)" aria-label="下一個詞彙">下一個 ›</button></div>
 </div></div>
 <script>
 const U={"n": 5, "title": "許願", "video": "11Qem4u84r5zaKqgioF6w1CM9eOGFxRYo", "start": 268, "times": [276.5, 281.0, 286.8, 289.0, 296.3, 301.0, 304.2, 309.3, 315.6, 319.0, 323.0, 325.4, 329.6], "lesson": [["生日 快樂 唱 完，", "生日快樂歌唱完後，"], ["妹妹 許願 什麼 我們 好奇，", "大家正好奇妹妹會許什麼願，"], ["妹妹 宣布，", "妹妹大聲說，"], ["願望 第一 溜直排輪 學 會 趕快，", "第一個願望是早日學會溜直排輪，"], ["第二 記錄 機器 發明 得到，", "第二個願望是成功發明記錄機器，"], ["第三 秘密，", "第三個願望是秘密，"], ["妹妹 下一個 蠟燭 吹(蠟燭) 熄滅(蠟燭)。", "妹妹接著把蠟燭吹熄。"], ["我們 蛋糕 吃 聊天 吃 聊天，", "我們邊吃蛋糕邊聊天，"], ["妹妹 我 好奇 (我)問(妹妹)：", "我好奇問妹妹："], ["「記錄 機器 發明 做 什麼？」", "「發明記錄機器要做什麼？」"], ["妹妹 解釋：", "妹妹解釋："], ["「你們 笑 快樂 我 留 要，", "「我要留住你們的笑聲和快樂，"], ["長大 以後，再 回憶 可以。」", "長大之後，可以重溫回憶。」"]], "vocab": ["許願", "好奇", "宣布", "願望", "第一", "溜直排輪", "趕快", "直排輪", "第二", "記錄", "機器", "發明", "得到", "第三", "秘密", "熄滅(蠟燭)", "解釋", "留", "以後"], "patterns": [["做某事＋趕快！", [["吃飯 趕快！", "趕快吃飯！"], ["刷牙 去 趕快！", "趕快去刷牙！"]]], ["人＋做某事1＋做某事2＋做某事1＋做某事2", [["他們兩個 走路 聊天 走路 聊天。", "他們兩個邊走路邊聊天。"], ["我 洗澡 唱歌 洗澡 唱歌。", "我邊洗澡邊唱歌。"]]]], "slots": [["對話練習一", "早上媽媽叫妹妹趕快起床，叫哥哥趕快去刷牙，叫爸爸趕快穿衣服。", [["問：哥哥 媽媽 (媽媽)告訴(哥哥) 什麼？／媽媽告訴哥哥什麼？", "答：刷牙 去 趕快！／趕快去刷牙！"], ["妹妹 媽媽 (媽媽)告訴(妹妹) 什麼？／媽媽告訴妹妹什麼？", "起床 趕快！／趕快起床！"], ["爸爸 媽媽 (媽媽)告訴(爸爸) 什麼？／媽媽告訴爸爸什麼？", "衣服 穿 趕快！／趕快穿衣服！"]]], ["對話練習二", "餐廳裡，兩個男孩邊吃牛排邊聊天，三個女孩邊拍照邊傳照片，兩個聾朋友邊吃東西邊聊天。", [["問：男孩 他們兩個 做 什麼？／那兩個男孩在做什麼？", "答：他們兩個 牛排 吃(牛排) 聊天 吃(牛排) 聊天。／他們邊吃牛排邊聊天。"], ["女孩 他們三個 做 什麼？／那三個女孩在做什麼？", "他們三個 拍照 傳照片 拍照 傳照片。／她們邊拍照邊傳照片。"], ["聾 朋友 他們兩個 做 什麼？／那兩個聾朋友在做什麼？", "他們兩個 吃 聊天 吃 聊天。／他們邊吃東西邊聊天。"]]], ["看圖說故事", "同學幫哥哥慶生，送他三個禮物：第一個水壺，第二個書包，第三個筆。送完禮物，我們邊聊天邊拍照。", [["禮物 第一 第二 第三 什麼？", "第一 水壺，第二 書包，第三 筆。"], ["送 完 我們 做 什麼？", "我們 聊天 拍照 聊天 拍照。"]]]], "task_title": "我的三個願望", "cats": [["第一個願望", ["溜直排輪學會", "游泳學會", "騎腳踏車學會", "鋼琴學會"]], ["第二個願望", ["記錄機器發明", "機器人發明", "飛機發明", "翻譯機器發明"]], ["第三個願望", ["秘密", "去動物園玩", "家人健康", "天天開心"]], ["誰好奇", ["我們", "我"]], ["吹蠟燭", ["吹熄蠟燭", "許願完吹蠟燭"]], ["邊做邊做", ["邊吃蛋糕邊聊天", "邊聊天邊拍照", "邊吃蛋糕邊拍照"]], ["想留住", ["笑聲和快樂", "回憶", "照片", "歌聲"]], ["長大以後", ["再回憶", "可以看照片", "再一起慶生"]], ["結尾", ["今天好開心", "生日快樂", "明天見"]]], "script": [["我", "生日 快樂 唱 完，妹妹 許願 什麼 {3} 好奇。", "生日快樂歌唱完，{3}好奇妹妹許什麼願。"], ["妹妹", "我 宣布：願望 第一 {0} 趕快。", "我宣布：第一個願望是早日{0}。"], ["我", "第二 願望 什麼？", "第二個願望是什麼？"], ["妹妹", "第二 {1} 得到。第三 {2}。", "第二個願望是成功{1}。第三個願望是{2}。"], ["我", "妹妹 蠟燭 {4}。", "妹妹{4}。"], ["妹妹", "好，我們 {5}。", "好，我們{5}。"], ["我", "妹妹 我 好奇 問(妹妹)：發明 做 什麼？", "我好奇問妹妹：發明要做什麼？"], ["妹妹", "你們 {6} 我 留 要。", "我要留住你們的{6}。"], ["我", "長大 以後，{7} 可以，對不對？", "長大以後，可以{7}，對不對？"], ["妹妹", "對，{8}！", "對，{8}！"], ["我", "今天 快樂 棒！", "今天好快樂！"]], "extra": [["吃飯 趕快", "趕快吃飯"], ["刷牙 去 趕快", "趕快去刷牙"], ["他們兩個 走路 聊天 走路 聊天", "他們邊走路邊聊天"], ["我 洗澡 唱歌 洗澡 唱歌", "我邊洗澡邊唱歌"], ["妹妹 許願 什麼 我們 好奇", "我們好奇妹妹許什麼願"], ["願望 第一 溜直排輪 學 會 趕快", "第一個願望早日學會溜直排輪"], ["第二 記錄 機器 發明 得到", "第二成功發明記錄機器"], ["第三 秘密", "第三個是秘密"], ["我們 蛋糕 吃 聊天 吃 聊天", "我們邊吃蛋糕邊聊天"], ["長大 以後 再 回憶 可以", "長大以後可以再回憶"]], "rules": [{"t": "allow", "i": 1, "iv": ["記錄機器發明"], "j": 6, "jv": ["笑聲和快樂", "回憶", "照片", "歌聲"]}, {"t": "allow", "i": 1, "iv": ["機器人發明"], "j": 6, "jv": ["笑聲和快樂", "回憶"]}, {"t": "allow", "i": 1, "iv": ["飛機發明"], "j": 6, "jv": ["回憶", "笑聲和快樂"]}, {"t": "allow", "i": 1, "iv": ["翻譯機器發明"], "j": 6, "jv": ["歌聲", "笑聲和快樂"]}, {"t": "allow", "i": 6, "iv": ["照片"], "j": 7, "jv": ["再回憶", "可以看照片"]}], "examples": {"許願": ["妹妹 許願 什麼 我們 好奇，", "大家正好奇妹妹會許什麼願，"], "好奇": ["妹妹 許願 什麼 我們 好奇，", "大家正好奇妹妹會許什麼願，"], "宣布": ["妹妹 宣布，", "妹妹大聲說，"], "願望": ["願望 第一 溜直排輪 學 會 趕快，", "第一個願望是早日學會溜直排輪，"], "第一": ["願望 第一 溜直排輪 學 會 趕快，", "第一個願望是早日學會溜直排輪，"], "溜直排輪": ["願望 第一 溜直排輪 學 會 趕快，", "第一個願望是早日學會溜直排輪，"], "趕快": ["願望 第一 溜直排輪 學 會 趕快，", "第一個願望是早日學會溜直排輪，"], "直排輪": ["願望 第一 溜直排輪 學 會 趕快，", "第一個願望是早日學會溜直排輪，"], "第二": ["第二 記錄 機器 發明 得到，", "第二個願望是成功發明記錄機器，"], "記錄": ["第二 記錄 機器 發明 得到，", "第二個願望是成功發明記錄機器，"], "機器": ["第二 記錄 機器 發明 得到，", "第二個願望是成功發明記錄機器，"], "發明": ["第二 記錄 機器 發明 得到，", "第二個願望是成功發明記錄機器，"], "得到": ["第二 記錄 機器 發明 得到，", "第二個願望是成功發明記錄機器，"], "第三": ["第三 秘密，", "第三個願望是秘密，"], "秘密": ["第三 秘密，", "第三個願望是秘密，"], "熄滅(蠟燭)": ["妹妹 下一個 蠟燭 吹(蠟燭) 熄滅(蠟燭)。", "妹妹接著把蠟燭吹熄。"], "解釋": ["妹妹 解釋：", "妹妹解釋："], "留": ["「你們 笑 快樂 我 留 要，", "「我要留住你們的笑聲和快樂，"], "以後": ["長大 以後 再 回憶 可以", "長大以後可以再回憶"]}};
@@ -1078,7 +1083,7 @@ function resetVocab(){vocabList=[...U.vocab];editVocab=[...U.vocab];vocabDeleted
  renderVocab();if(vocabEditing)renderVocabEdit("已還原預設詞彙・保存到雲端中…");
  saveVocabCloud("已還原預設詞彙");}
 renderVocab();loadVocabCloud();
-function closePop(){$("#pop").style.display="none";}
+function closePop(){popSeq++;exEditing=false;$("#pop").style.display="none";}
 function defaultExampleOf(w){if(U.examples[w])return U.examples[w];
  const s=lessonList.find(s=>s.g.split(/\s+/).some(t=>t.replace(/[，。！？、：；「」『』…]/g,"")===w))||lessonList.find(s=>s.g.includes(w));
  return s?[s.g,s.z]:["我 "+w+"。","我"+w+"。"];}
@@ -1143,7 +1148,7 @@ async function resetExample(){if(!popWord)return;const w=popWord;
  exMsg="保存到雲端中…";renderExample(w);
  await syncExamples("已還原預設例句（雲端）✓");}
 loadExamplesCloud();
-let popWord="";
+let popWord="",popIdx=-1,popSeq=0;
 function popTools(w){popWord=w;return '<div class="imgtools"><label class="imgbtn">更換圖片<input type="file" accept="image/*" hidden onchange="uploadVocabImg(this)"></label><span class="small" id="popImgMsg"></span></div>';}
 async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!popWord)return;
  const w=popWord,msg=$("#popImgMsg");if(msg)msg.textContent="上傳中…";
@@ -1157,12 +1162,29 @@ async function uploadVocabImg(inp){const f=inp.files[0];inp.value="";if(!f||!pop
   const m2=$("#popImgMsg");if(m2)m2.textContent="已存到雲端 ✓";
   renderVocab();
  }catch(e){const m2=$("#popImgMsg");if(m2)m2.textContent="失敗："+e.message+"，請再試一次";}}
-async function showVocab(w,src){$("#popbadge").textContent="第10冊第"+U.n+"單元";
- $("#popword").textContent=w;popWord=w;exEditing=false;exMsg="";renderExample(w);
- $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">載入中…</div>')+popTools(w);
- $("#pop").style.display="grid";
+async function showVocab(w,src){const seq=++popSeq;
+ $("#popbadge").textContent="第10冊第"+U.n+"單元";
+ $("#popword").textContent=w;popWord=w;popIdx=vocabList.indexOf(w);exEditing=false;exMsg="";renderExample(w);
+ const pc=$("#popCount");if(pc)pc.textContent=popIdx>=0?("第 "+(popIdx+1)+" / "+vocabList.length+" 個"):"";
+ $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+vEsc(w)+'">':'<div class="noimg">載入中…</div>')+popTools(w);
+ $("#pop").style.display="grid";const bx=$("#pop .box");if(bx)bx.scrollTop=0;
  if(!src){try{src=await vocabImg(w);}catch(_ ){src=null;}
-  $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+w+'">':'<div class="noimg">尚無圖片</div>')+popTools(w);}}
+  if(seq!==popSeq||popWord!==w)return;
+  $("#popbody").innerHTML=(src?'<img src="'+src+'" alt="'+vEsc(w)+'">':'<div class="noimg">尚無圖片</div>')+popTools(w);}}
+function navPop(d){if(!vocabList.length)return;
+ if(exEditing){const gi=$("#popExGIn");if(gi&&gi.value.trim())saveExample(true);else exEditing=false;}
+ const cur=vocabList.indexOf(popWord);
+ const i=cur<0?(d>0?0:vocabList.length-1):(cur+d+vocabList.length)%vocabList.length;
+ const card=$$("#vocabGrid .card")[i];
+ showVocab(vocabList[i],card?card.dataset.src:undefined);}
+document.addEventListener("keydown",e=>{if($("#pop").style.display!=="grid")return;
+ const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable))return;
+ if(e.key==="ArrowLeft")navPop(-1);else if(e.key==="ArrowRight")navPop(1);});
+(function(){let tx=null,ty=null;const pop=$("#pop");if(!pop)return;
+ pop.addEventListener("touchstart",e=>{const t=e.changedTouches[0];tx=t.clientX;ty=t.clientY;},{passive:true});
+ pop.addEventListener("touchend",e=>{if(tx===null||exEditing)return;const t=e.changedTouches[0];
+  const dx=t.clientX-tx,dy=t.clientY-ty;tx=ty=null;
+  if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.6)navPop(dx<0?1:-1);},{passive:true});})();
 
 /* 句型可編輯：名稱/公式/範例可改、範例新增/刪除，雲端保存（教室分流同課文） */
 const PAT_CLOUD="/book10unit"+U.n+"Patterns"+ROOM_SUFFIX+".json";
