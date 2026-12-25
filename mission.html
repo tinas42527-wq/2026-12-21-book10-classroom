@@ -358,15 +358,15 @@ body.mission .portal-back:hover { text-decoration: underline; }
 }
 .station-btn:hover .station-dot { transform: translateY(-3px) scale(1.05); }
 .station-btn.active .station-dot { background: var(--sc); transform: scale(1.12); }
-.station-name { font-weight: 700; font-size: clamp(12px, 2.4vw, 15px); line-height: 1.35; text-align: center; }
-.station-unit { font-size: 12px; color: var(--dim); }
+.station-name { font-weight: 700; font-size: clamp(12px, 2.4vw, 15px); line-height: 1.35; text-align: center; min-height:2.7em;display:flex;align-items:flex-start;justify-content:center;width:100%; }
+.station-unit { font-size: 12px; color: var(--dim);line-height:1.4;white-space:nowrap} 
 .station-stamp {
   position: absolute; top: -8px; right: calc(50% - 40px); z-index: 2;
   background: var(--sc); color: #fff; font-size: 11px; font-weight: 900;
   border-radius: 999px; padding: 2px 8px; transform: rotate(10deg);
   box-shadow: 0 3px 8px rgba(91, 58, 82, .25);
 }
-.station-progress { font-size: 12px; color: var(--dim); font-weight: 700; }
+.station-progress { font-size: 12px; color: var(--dim); font-weight: 700;line-height:1.4;white-space:nowrap} 
 .all-stamps {
   margin-top: 14px; text-align: center; font-weight: 900; font-size: 17px;
   color: var(--accent); background: linear-gradient(90deg, var(--s1-soft), var(--s2-soft), var(--s5-soft));
