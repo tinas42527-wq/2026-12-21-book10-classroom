@@ -399,13 +399,12 @@ body.mission .sec-head .en { color: var(--dim); font-size: 13px; letter-spacing:
 body.mission .sec-desc { color: var(--dim); line-height: 1.75; margin: 8px 0 0; font-size: 15px; }
 
 /* ---------- task cards ---------- */
-.station-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-.station-tab {
-  border: 2px solid var(--sc); background: #fff; color: var(--text);
-  border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 15px;
-  cursor: pointer; font-family: var(--sans);
-}
-.station-tab.active { background: var(--sc); color: #fff; }
+.station-tabs{display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-start;justify-content:safe center;overflow-x:auto;overflow-y:hidden;margin-top:14px;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.station-tabs::-webkit-scrollbar{display:none}
+.station-tab{flex:0 0 auto;scroll-snap-align:center;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:38px;min-height:38px;padding:0 14px;border:1.5px solid var(--sc);background:#fff;color:var(--text);border-radius:999px;font-weight:700;font-size:13.5px;line-height:1;white-space:nowrap;cursor:pointer;font-family:var(--sans);margin:0;box-shadow:0 2px 8px rgba(93,74,99,.08)}
+.station-tab:hover{background:#fff}
+.station-tab.active{background:var(--sc);color:#fff;font-weight:900;box-shadow:0 4px 14px rgba(93,74,99,.22)}
+@media(max-width:640px){.station-tabs{gap:5px;margin-top:12px}.station-tab{height:36px;min-height:36px;padding:0 12px;font-size:13px}}
 
 .deck-zone {
   margin-top: 16px; border-radius: 24px; padding: 20px 16px 18px;
