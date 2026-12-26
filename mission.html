@@ -772,6 +772,18 @@ body:has(>main.mwrap){background:linear-gradient(160deg,#ffffff,color-mix(in srg
 #lb img{width:auto;height:auto;object-fit:contain;object-position:center;background:#fff;box-sizing:border-box}
 
 /* 2026-12-26 只整理本頁：文化卡、地圖、導覽列 */
+/* 導覽列跟著目前站別色系（第1站薄荷綠），不再固定薰衣草紫與站卡撞色；
+   --u1 等在 :root 以舊主色計算，必須在本頁 body 以站色重算，整頁才同色系 */
+body.mission{--accent:var(--s1);--icon:color-mix(in srgb,var(--accent) 76%,#333876);--accentline:var(--accent);--accentsoft2:color-mix(in srgb,var(--accent) 16%,#fff);--border:color-mix(in srgb,var(--accent) 34%,#fff);--line:color-mix(in srgb,var(--accent) 34%,#fff);
+--u1:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--accent) 10%,#fff) 55%,color-mix(in srgb,var(--accent) 18%,#fff));
+--u2:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--accent) 18%,#fff) 55%,color-mix(in srgb,var(--accent) 30%,#fff));
+--u3:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--accent) 28%,#fff) 55%,color-mix(in srgb,var(--accent) 44%,#fff));
+--ub:color-mix(in srgb,var(--accent) 45%,#fff);--ub2:color-mix(in srgb,var(--accent) 62%,#fff)}
+body.mission nav.pill{background:linear-gradient(135deg,rgba(255,255,255,.95),color-mix(in srgb,var(--accent) 10%,#fff))!important;border-top:1px solid var(--ub)!important;border-bottom:1px solid var(--ub)!important}
+body.mission nav.pill a,body.mission nav.pill button.proj-btn{background:var(--u1)!important;border:1.5px solid var(--ub)!important;color:var(--navy)!important}
+body.mission nav.pill a.home{background:var(--u2)!important;border-color:var(--ub2)!important}
+body.mission nav.pill a:hover,body.mission nav.pill button.proj-btn:hover{background:var(--u2)!important;color:var(--navy)!important}
+body.mission nav.pill a.tab-on,body.mission nav.pill button.proj-btn.on{background:var(--u3)!important;border-color:var(--ub2)!important;color:var(--navy)!important;box-shadow:inset 0 -3px 0 var(--accent),0 3px 10px rgba(85,101,124,.12)!important}
 body.mission .journey{padding:16px 12px 14px;border-radius:20px}
 body.mission .journey h2{font-size:19px;line-height:1.35;margin:0}
 body.mission .journey .hint{font-size:13px;line-height:1.55;margin:4px auto 12px;max-width:30em}
@@ -794,7 +806,7 @@ body.mission nav.pill a,body.mission nav.pill button.proj-btn{display:inline-fle
  body.mission nav.pill{gap:6px!important;padding:8px 10px!important}
  body.mission nav.pill a,body.mission nav.pill button.proj-btn{height:36px!important;min-height:36px!important;padding:0 13px!important;font-size:14px!important}
 }
-</style></head><body class="mission"><a href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #a98fd8;border-radius:999px;background:rgba(255,255,255,.92);color:#333876;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:inset 3px 0 0 #7c5cbf,0 3px 10px rgba(85,101,124,.10);position:relative;z-index:50">←回總入口</a>
+</style></head><body class="mission"><a href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid color-mix(in srgb,var(--accent) 55%,#fff);border-radius:999px;background:linear-gradient(135deg,#ffffff,color-mix(in srgb,var(--accent) 14%,#fff));color:#333876;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:inset 3px 0 0 var(--accent),0 3px 10px rgba(85,101,124,.10);position:relative;z-index:50">←回總入口</a>
 <main class="wrap">
 <header class="mhero"><span class="kicker">臺灣手語第十冊《妹妹過生日》・綜合單元</span>
 <h1>綜合任務卡<br>陪妹妹過一個生日</h1>
@@ -1227,7 +1239,7 @@ function renderCulture(){
     return "<li>"+esc(q)+(card?'<button type="button" class="qs-card-btn" aria-label="打開討論題 '+(i+1)+" 的文化任務卡 "+esc(card.title)+'" onclick="openCard(\''+s.key+"','"+esc(card.id)+'\')">🌈 用任務卡回答這題：《'+esc(card.title)+"》"+(ds.has(card.id)?" ✓ 已完成":" →")+"</button>":"")+"</li>";}).join("")+
    "</ol></div></article>";}).join("");
 }
-function renderAll(){const _st=station();document.documentElement.style.setProperty('--accent',_st.color);document.documentElement.style.setProperty('--c1',_st.soft);renderJourney();renderDeck();renderCulture();}
+function renderAll(){const _st=station();document.body.style.setProperty('--accent',_st.color);document.body.style.setProperty('--c1',_st.soft);renderJourney();renderDeck();renderCulture();}
 function selectStation(key){stationKey=key;currentCardId=null;renderAll();}
 function goStation(key){selectStation(key);document.getElementById("cards").scrollIntoView({behavior:"smooth"});}
 function openCard(key,cardId){stationKey=key;currentCardId=cardId;flipKey++;renderAll();
