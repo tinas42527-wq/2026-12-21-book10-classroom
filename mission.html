@@ -782,16 +782,17 @@ body.mission .station-btn.active{border-color:color-mix(in srgb,var(--sc,#a98fd8
 body.mission .station-dot{width:48px;height:48px;font-size:22px}
 body.mission .station-name{min-height:2.6em;align-items:center;font-size:13px;line-height:1.3}
 body.mission .station-unit,body.mission .station-progress{font-size:11px;line-height:1.35;white-space:nowrap}
-body.mission nav.pill{display:grid!important;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:4px;padding:5px!important;overflow:visible!important;border-radius:20px!important;-webkit-mask-image:none!important;mask-image:none!important}
-body.mission nav.pill a,body.mission nav.pill button.proj-btn{width:100%;min-width:0;height:36px!important;min-height:36px!important;padding:0 2px!important;margin:0!important;font-size:13px!important;line-height:1!important;white-space:nowrap;overflow:hidden;text-align:center;box-sizing:border-box}
+body.mission nav.pill{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;padding:8px 10px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:8px;border-radius:0!important;border-left:0!important;border-right:0!important;box-shadow:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+body.mission nav.pill::-webkit-scrollbar{display:none}
+body.mission nav.pill a,body.mission nav.pill button.proj-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:auto!important;min-width:max-content!important;height:36px!important;min-height:36px!important;padding:0 14px!important;margin:0!important;font-size:14px!important;line-height:1!important;white-space:nowrap!important;overflow:visible!important;text-align:center;box-sizing:border-box;border-radius:999px!important}
 @media(max-width:640px){
  body.mission .journey{padding:15px 9px 12px}
  body.mission .journey-track{gap:5px}
  body.mission .station-btn{padding:8px 1px 9px!important;border-radius:14px}
  body.mission .station-dot{width:44px;height:44px;font-size:20px}
  body.mission .station-name{font-size:12.5px}
- body.mission nav.pill{gap:3px;padding:4px!important}
- body.mission nav.pill a,body.mission nav.pill button.proj-btn{height:34px!important;min-height:34px!important;padding:0 1px!important;font-size:11.5px!important}
+ body.mission nav.pill{gap:6px!important;padding:8px 10px!important}
+ body.mission nav.pill a,body.mission nav.pill button.proj-btn{height:36px!important;min-height:36px!important;padding:0 13px!important;font-size:14px!important}
 }
 </style></head><body class="mission"><a href="https://tinas42527-wq.github.io/2026-12-22-festival-sign-language/portal.html" style="display:inline-flex;align-items:center;align-self:flex-start;margin:10px 14px 2px;padding:5px 11px;border:1px solid #a98fd8;border-radius:999px;background:rgba(255,255,255,.92);color:#333876;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;font-size:13.5px;font-weight:700;line-height:1.35;text-decoration:none;box-shadow:inset 3px 0 0 #7c5cbf,0 3px 10px rgba(85,101,124,.10);position:relative;z-index:50">←回總入口</a>
 <main class="wrap">
