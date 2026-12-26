@@ -321,7 +321,7 @@ body.mission .portal-back:hover { text-decoration: underline; }
 .mhero h1 {
   font-family: var(--serif); font-weight: 900; margin: 14px 0 6px;
   font-size: clamp(30px, 6vw, 46px); line-height: 1.25;
-  background: linear-gradient(92deg,#3f8a52,#3d6ea5 28%,#7a5aa8 48%,#9a7414 72%,#2f7f7a);
+  background: linear-gradient(92deg,#333876,var(--accent,#7c5cbf));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .mhero .sub { color: var(--dim); font-size: clamp(15px, 2.6vw, 18px); margin: 0 auto; max-width: 640px; line-height: 1.7; }
@@ -1216,7 +1216,7 @@ function renderCulture(){
     return "<li>"+esc(q)+(card?'<button type="button" class="qs-card-btn" aria-label="打開討論題 '+(i+1)+" 的文化任務卡 "+esc(card.title)+'" onclick="openCard(\''+s.key+"','"+esc(card.id)+'\')">🌈 用任務卡回答這題：《'+esc(card.title)+"》"+(ds.has(card.id)?" ✓ 已完成":" →")+"</button>":"")+"</li>";}).join("")+
    "</ol></div></article>";}).join("");
 }
-function renderAll(){renderJourney();renderExplain();renderDeck();renderCulture();}
+function renderAll(){const _st=station();document.documentElement.style.setProperty('--accent',_st.color);document.documentElement.style.setProperty('--c1',_st.soft);renderJourney();renderExplain();renderDeck();renderCulture();}
 function selectStation(key){stationKey=key;currentCardId=null;renderAll();}
 function goStation(key){selectStation(key);document.getElementById("cards").scrollIntoView({behavior:"smooth"});}
 function openCard(key,cardId){stationKey=key;currentCardId=cardId;flipKey++;renderAll();
@@ -1541,7 +1541,7 @@ button.primary{background:linear-gradient(135deg,#fff 0%,color-mix(in srgb,var(-
 button.primary:hover{filter:none!important;background:linear-gradient(135deg,#fff 0%,color-mix(in srgb,var(--accent,#7c5cbf) 34%,#fff) 52%,color-mix(in srgb,var(--accent,#7c5cbf) 54%,#fff) 100%)!important}
 nav a.home{background:linear-gradient(135deg,#fff,var(--c1,#f1edf6))!important;color:var(--dark,#333876)!important;border-color:color-mix(in srgb,var(--accent,#7c5cbf) 42%,#fff)!important}
 #slotPop .actpop-kicker{background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#7c5cbf) 30%,#fff),color-mix(in srgb,var(--accent,#7c5cbf) 48%,#fff))!important;color:var(--dark,#333876)!important;border:1px solid color-mix(in srgb,var(--accent,#7c5cbf) 45%,#fff)}
-#dlgPop .rolepill{background:linear-gradient(135deg,#dee9f5,#d2dfee)!important;color:#685084!important;border:1px solid #b9cde4}
+#dlgPop .rolepill{background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--accent,#7c5cbf) 26%,#fff))!important;color:#333876!important;border:1px solid color-mix(in srgb,var(--accent,#7c5cbf) 45%,#fff)}
 .mbtn,.mbtn.station{background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--sc,#7c5cbf) 30%,#fff) 55%,color-mix(in srgb,var(--sc,#7c5cbf) 48%,#fff))!important;color:var(--dark,#333876)!important;border:1px solid color-mix(in srgb,var(--sc,#7c5cbf) 52%,#fff)!important;box-shadow:0 3px 10px rgba(93,100,117,.12)!important}
 .mbtn:hover,.mbtn.station:hover{background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--sc,#7c5cbf) 38%,#fff) 55%,color-mix(in srgb,var(--sc,#7c5cbf) 58%,#fff))!important}
 .card-type,.discuss-tag,.culture-explain-chevron,.room-badge{background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--sc,#7c5cbf) 26%,#fff) 60%,color-mix(in srgb,var(--sc,#7c5cbf) 42%,#fff))!important;color:var(--dark,#333876)!important;border:1px solid color-mix(in srgb,var(--sc,#7c5cbf) 45%,#fff)}
@@ -1557,10 +1557,11 @@ nav a.home{background:linear-gradient(135deg,#fff,var(--c1,#f1edf6))!important;c
 .imgbtn{background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--accent,#7c5cbf) 22%,#fff) 55%,color-mix(in srgb,var(--accent,#7c5cbf) 40%,#fff))!important;color:var(--dark,#333876)!important;border:1px solid color-mix(in srgb,var(--accent,#7c5cbf) 48%,#fff)!important;box-shadow:0 3px 10px rgba(93,100,117,.10)!important}
 .station-stamp{background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--sc,#a98fd8) 34%,#fff))!important;color:var(--dark,#333876)!important;border:1px solid color-mix(in srgb,var(--sc,#a98fd8) 52%,#fff);box-shadow:0 3px 8px rgba(93,100,117,.14)!important}
 .role-tag{color:#4c5261!important;border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(93,100,117,.14)}
-.cat-box h3 .from,.cat-box .from{background:linear-gradient(135deg,#fff,#e5ecf4 55%,#e7def1)!important;color:#575e6e!important;border:1px solid #d6e0eb}
-.task-card::before,.journey-track::before{background:linear-gradient(90deg,#cddef2,#f0e9ce 28%,#d0ebd5 52%,#cddcee 76%,#e0d5ec)!important}
+.cat-box h3 .from,.cat-box .from{background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--sc,var(--accent,#7c5cbf)) 26%,#fff) 60%,color-mix(in srgb,var(--sc,var(--accent,#7c5cbf)) 42%,#fff))!important;color:#333876!important;border:1px solid color-mix(in srgb,var(--sc,var(--accent,#7c5cbf)) 45%,#fff)}
+.task-card::before{background:linear-gradient(90deg,color-mix(in srgb,var(--sc,var(--accent,#7c5cbf)) 35%,#fff),color-mix(in srgb,var(--sc,var(--accent,#7c5cbf)) 60%,#fff))!important}
+.journey-track::before{background:linear-gradient(90deg,color-mix(in srgb,var(--accent,#7c5cbf) 30%,#fff),color-mix(in srgb,var(--accent,#7c5cbf) 55%,#fff))!important}
 .journey-track::before{opacity:.8}
-.mhero h1{background:linear-gradient(92deg,#3f8a52,#3d6ea5 30%,#7a5aa8 55%,#9a7414 78%,#2f7f7a)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.mhero h1{background:linear-gradient(92deg,#333876,var(--accent,#7c5cbf))!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
 .task-card{border:2px solid color-mix(in srgb,var(--sc,#a98fd8) 46%,#fff)!important;box-shadow:0 10px 28px rgba(93,100,117,.12)!important}
 .culture-card{border-top:6px solid color-mix(in srgb,var(--sc,#a98fd8) 52%,#fff)!important;box-shadow:0 8px 24px rgba(93,100,117,.10)!important}
 .station-tab{border-color:color-mix(in srgb,var(--sc,#a98fd8) 52%,#fff)!important}
