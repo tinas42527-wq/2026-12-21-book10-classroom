@@ -530,6 +530,17 @@ body.mission .sec-desc { color: var(--dim); line-height: 1.75; margin: 8px 0 0; 
 
 /* ---------- culture ---------- */
 .culture-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 16px; }
+/* 聾人文化一次一站：上方五站目錄一列橫滑不換行、當前站實色填滿＋✓，下方上一站/下一站 */
+#culture .culture-tabs{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;margin-top:14px;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+#culture .culture-tabs::-webkit-scrollbar{display:none}
+#culture .culture-tab{flex:0 0 auto;scroll-snap-align:center;white-space:nowrap;margin:0;border:1.5px solid var(--sc)!important;background:#fff!important;color:var(--navy,#333876)!important;font-weight:700!important}
+#culture .culture-tab.active{background:var(--sc)!important;border-color:var(--sc)!important;color:#fff!important;font-weight:900!important;box-shadow:inset 0 0 0 1.5px #fff,0 4px 14px rgba(76,82,97,.28)!important}
+#culture .culture-tab.active:hover{background:var(--sc)!important;color:#fff!important}
+#culture .culture-grid{grid-template-columns:1fr}
+#culture .culture-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+#culture .culture-nav button{flex:1;max-width:220px;margin:0;font-weight:800!important}
+#culture .culture-count{flex:0 0 auto;font-weight:800;color:var(--navy,#333876);white-space:nowrap}
+#culture .culture-nav button:disabled{opacity:.4;cursor:default}
 .culture-card {
   background: #fff; border: 1px solid var(--border); border-top: 8px solid var(--sc);
   border-radius: 20px; box-shadow: var(--shadow); padding: 18px;
@@ -1201,7 +1212,9 @@ body.mission nav.pill a,body.mission nav.pill button.proj-btn{display:inline-fle
 <div id="scriptLines"></div><div id="scriptAdd"></div></div>
 </section>
 <section class="block" id="culture"><div class="sec-head"><h2>聾人文化總覽</h2></div>
-<div class="culture-grid" id="cultureGrid"></div></section>
+<div class="culture-tabs" id="cultureTabs" role="tablist" aria-label="聾人文化站別目錄"></div>
+<div class="culture-grid" id="cultureGrid"></div>
+<div class="culture-nav" id="cultureNav"></div></section>
 <p class="notice" role="status" id="notice"></p>
 <footer class="footer"><p>臺灣手語第十冊《妹妹過生日》綜合單元・融合第 1–5 單元與聾人文化</p></footer>
 </main>
@@ -1595,10 +1608,27 @@ function renderEditor(){
     '<div class="row" style="margin-top:8px">'+f("手語句子","gloss")+f("中文翻譯","trans")+f("提示","hint")+"</div></div>";}).join("")+
   '<button type="button" class="btn ghost small" onclick="addDraft(\''+s.key+'\')">＋ 新增一張卡</button></div>').join("")+"</div>";
 }
+/* 聾人文化一次只顯示一站，預設第 1 站；上方五站目錄點選切換，下方上一站/下一站 */
+let cultureIdx=0;
+function setCultureStation(i){cultureIdx=Math.max(0,Math.min(STATIONS.length-1,i));renderCulture();}
+function stepCulture(d){const n=cultureIdx+d;if(n<0||n>=STATIONS.length)return;setCultureStation(n);
+ const sec=document.getElementById("culture");if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});}
 function renderCulture(){
- $("#cultureGrid").innerHTML=STATIONS.map(s=>{
-  const cc=(deck[s.key]||[]).filter(c=>c.type==="聾人文化");
-  return '<article class="culture-card" style="'+stStyle(s)+'"><span class="from">'+s.emoji+" "+esc(s.unit)+"・"+esc(s.name)+"</span>"+
+ const tabs=$("#cultureTabs"),grid=$("#cultureGrid"),nav=$("#cultureNav");
+ if(!tabs||!grid||!nav)return;
+ if(!STATIONS.length){tabs.innerHTML="";grid.innerHTML="";nav.innerHTML="";return;}
+ cultureIdx=Math.max(0,Math.min(STATIONS.length-1,cultureIdx));
+ const s=STATIONS[cultureIdx];
+ tabs.innerHTML=STATIONS.map((st,i)=>
+  '<button type="button" role="tab" class="culture-tab'+(i===cultureIdx?" active":"")+'" style="'+stStyle(st)+
+  '" aria-selected="'+(i===cultureIdx)+'" aria-label="聾人文化第 '+(i+1)+' 站 '+esc(st.name)+'" onclick="setCultureStation('+i+')">'+
+  (i===cultureIdx?"✓ ":"")+st.emoji+" 第"+(i+1)+"站・"+esc(st.name)+"</button>").join("");
+ const act=tabs.querySelector(".culture-tab.active");
+ if(act){const l=act.offsetLeft,r=l+act.offsetWidth;
+  if(l<tabs.scrollLeft+8)tabs.scrollLeft=Math.max(0,l-8);
+  else if(r>tabs.scrollLeft+tabs.clientWidth-8)tabs.scrollLeft=r-tabs.clientWidth+8;}
+ const cc=(deck[s.key]||[]).filter(c=>c.type==="聾人文化");
+ grid.innerHTML='<article class="culture-card" style="'+stStyle(s)+'"><span class="from">'+s.emoji+" "+esc(s.unit)+"・"+esc(s.name)+"</span>"+
    "<h3>"+esc(s.cultureTopic)+"</h3><p>"+esc(s.cultureText)+"</p>"+
    '<div class="qs"><b>問題與討論</b><ol>'+
    s.cultureQs.map((q,i)=>{const card=cc.find(c=>c.discuss===q)||cc[i];
@@ -1608,7 +1638,10 @@ function renderCulture(){
      (card.gloss?'<p class="culture-task-gloss">'+esc(glossSep(card.gloss))+"</p>":"")+
      (card.trans?"<p>"+esc(card.trans)+"</p>":"")+
      (card.hint?'<p class="culture-task-hint">💡 '+esc(card.hint)+"</p>":"")+"</div>":"")+"</li>";}).join("")+
-   "</ol></div></article>";}).join("");
+   "</ol></div></article>";
+ nav.innerHTML='<button type="button" onclick="stepCulture(-1)"'+(cultureIdx<=0?" disabled":"")+'>‹ 上一站</button>'+
+  '<span class="culture-count">第 '+(cultureIdx+1)+" / "+STATIONS.length+' 站</span>'+
+  '<button type="button" onclick="stepCulture(1)"'+(cultureIdx>=STATIONS.length-1?" disabled":"")+'>下一站 ›</button>';
 }
 function renderAll(){const _st=station();document.body.style.setProperty('--accent',_st.color);document.body.style.setProperty('--c1',_st.soft);renderJourney();renderDeck();renderCulture();}
 function selectStation(key){stationKey=key;currentCardId=null;renderAll();}
