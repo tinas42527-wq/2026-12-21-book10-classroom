@@ -1843,7 +1843,7 @@ function renderEditor(){
    f("標題","title")+
    '<button type="button" class="btn danger small" onclick="removeDraft(\''+s.key+"',"+i+')">刪除這張</button></div>'+
    '<div class="row" style="margin-top:8px">'+f(isTask?"題目內容":"注意事項","body",1)+"</div>"+
-   '<div class="row" style="margin-top:8px">'+f(isTask?"手語句子（可空，顯示在參考答案）":"手語語序","gloss")+f("中文翻譯","trans")+"</div>"+
+   (isTask?"":'<div class="row" style="margin-top:8px">'+f("手語語序","gloss")+f("中文翻譯","trans")+"</div>")+
    '<div class="row" style="margin-top:8px">'+f("提示（hint）","hint",1)+"</div></div>";};
  let taskNo=0,ansNo=0;
  const taskHtml=cards.map((c,i)=>c.type==="情境任務"?cardHtml(c,i,++taskNo):"").join("");
